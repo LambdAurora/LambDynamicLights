@@ -585,8 +585,14 @@
 
 ### 4.8.11
 
-- Reminder of notice: this is the End-of-Life update for LambDynamicLights on Minecraft 1.21.
+- Notice: this is the End-of-Life update for LambDynamicLights on Minecraft 1.21.
 - Fixed duplicate keybind corrupting `options.txt` ([#311](https://github.com/LambdAurora/LambDynamicLights/issues/311), [#386](https://github.com/LambdAurora/LambDynamicLights/issues/386)).
+
+### 4.8.12
+
+- Notice: this is the End-of-Life update for LambDynamicLights on Minecraft 1.21.
+- Backported some changes:
+  - Fix light sources not being properly cleaned up when turning off dynamic lighting ([#398](https://github.com/LambdAurora/LambDynamicLights/issues/398)).
 
 ## 4.9.0
 
@@ -623,6 +629,81 @@
 
 - Fixed beacon beam still emitting light after being obstructed ([#381](https://github.com/LambdAurora/LambDynamicLights/issues/381)).
 - Updated [Yumi Minecraft Libraries: Foundation].
+
+## 4.11.0
+
+- Added `lambdynlights:block` entity luminance which provides the luminance value from a given block state.
+- Added `lambdynlights:cube_mob_squish` entity luminance which provides a luminance value based on the squish of a cube mob (slime, magma cube, sulfur cube, etc.).
+- Deprecated `lambdynlights:magma_cube` entity luminance, replaced by `lambdynlights:cube_mob_squish`.
+- Updated particle dynamic light ticking to mitigate performance issues with Particle Core, similar to AsyncParticles.
+
+### 4.11.1
+
+- Backported some changes:
+  - Updated Malay and Malay (Jawi) translations ([#388](https://github.com/LambdAurora/LambDynamicLights/pull/388), [#389](https://github.com/LambdAurora/LambDynamicLights/pull/389)).
+  - Added the mod icon to the Sodium configuration screen ([#390](https://github.com/LambdAurora/LambDynamicLights/pull/390)).
+  - Fixed version display in configuration screen being misplaced with some resolutions.
+  - Fixed the configuration save task thread executor not being shutdown when closing the game ([#396](https://github.com/LambdAurora/LambDynamicLights/issues/396)).
+    - The configuration saving task is now using Minecraft's own I/O thread pool, which is properly shutdown.
+  - Fixed inconsistent behavior with invisible entities emitting dynamic lighting ([#394](https://github.com/LambdAurora/LambDynamicLights/issues/394)).
+    - The initial intent of the check was to make sure spectator entities do not emit dynamic lighting, but some forms of invisibility do not hide items in hands which should emit light.
+
+### 4.11.2
+
+- Backported some changes:
+  - Fixed duplicate keybind corrupting `options.txt` ([#311](https://github.com/LambdAurora/LambDynamicLights/issues/311), [#386](https://github.com/LambdAurora/LambDynamicLights/issues/386)).
+
+### 4.11.3
+
+- Backported some changes:
+  - Fix light sources not being properly cleaned up when turning off dynamic lighting ([#398](https://github.com/LambdAurora/LambDynamicLights/issues/398)).
+
+## 4.12.0
+
+- Updated to Minecraft 26.2.
+- Added support for Sulfur Cubes.
+  - A Sulfur Cube with a block emitting light will emit light.
+  - When TNT explosion is active, explosive Sulfur Cubes mimic the behavior.
+- Updated Trinkets compatibility.
+- Updated [SpruceUI].
+- Updated [Yumi Minecraft Libraries: Foundation].
+
+### 4.12.1
+
+- Fixed Minecraft dependency version range on NeoForge ([#387](https://github.com/LambdAurora/LambDynamicLights/issues/387)).
+- Updated Malay and Malay (Jawi) translations ([#388](https://github.com/LambdAurora/LambDynamicLights/pull/388), [#389](https://github.com/LambdAurora/LambDynamicLights/pull/389)).
+- Updated pribelib to fix some flag rendering issues with Vulkan.
+
+### 4.12.2
+
+- Added the mod icon to the Sodium configuration screen ([#390](https://github.com/LambdAurora/LambDynamicLights/pull/390)).
+
+### 4.12.3
+
+- Fixed version display in configuration screen being misplaced with some resolutions.
+- Fixed the configuration save task thread executor not being shutdown when closing the game ([#396](https://github.com/LambdAurora/LambDynamicLights/issues/396)).
+  - The configuration saving task is now using Minecraft's own I/O thread pool, which is properly shutdown.
+- Fixed inconsistent behavior with invisible entities emitting dynamic lighting ([#394](https://github.com/LambdAurora/LambDynamicLights/issues/394)).
+  - The initial intent of the check was to make sure spectator entities do not emit dynamic lighting, but some forms of invisibility do not hide items in hands which should emit light.
+
+### 4.12.4
+
+- Fixed duplicate keybind corrupting `options.txt` ([#311](https://github.com/LambdAurora/LambDynamicLights/issues/311), [#386](https://github.com/LambdAurora/LambDynamicLights/issues/386)).
+
+### 4.12.3
+
+- Backported some changes:
+  - Fix light sources not being properly cleaned up when turning off dynamic lighting ([#398](https://github.com/LambdAurora/LambDynamicLights/issues/398)).
+
+## 4.13.0
+
+- Updated to Minecraft 26.3.
+- Updated [SpruceUI].
+- Updated [Yumi Minecraft Libraries: Foundation].
+
+### 4.13.1
+
+- Fix light sources not being properly cleaned up when turning off dynamic lighting ([#398](https://github.com/LambdAurora/LambDynamicLights/issues/398)).
 
 [SpruceUI]: https://github.com/LambdAurora/SpruceUI "SpruceUI page"
 [pridelib]: https://github.com/Queerbric/pridelib "Pridelib page"
