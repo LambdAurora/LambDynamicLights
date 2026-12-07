@@ -690,7 +690,7 @@
 
 - Fixed duplicate keybind corrupting `options.txt` ([#311](https://github.com/LambdAurora/LambDynamicLights/issues/311), [#386](https://github.com/LambdAurora/LambDynamicLights/issues/386)).
 
-### 4.12.3
+### 4.12.5
 
 - Backported some changes:
   - Fix light sources not being properly cleaned up when turning off dynamic lighting ([#398](https://github.com/LambdAurora/LambDynamicLights/issues/398)).
