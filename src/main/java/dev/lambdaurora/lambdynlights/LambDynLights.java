@@ -203,7 +203,7 @@ public class LambDynLights implements ClientModInitializer, DynamicLightsContext
 	 * @param entity the entity to tick
 	 */
 	public boolean shouldTick(EntityDynamicLightSource entity) {
-		if (this.disableTicking) return false;
+		if (this.disableTicking && !this.shouldForceRefresh) return false;
 
 		var effectiveMode = this.minimumTickMode.min(
 				this.getBaseTickMode(

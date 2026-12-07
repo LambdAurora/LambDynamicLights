@@ -585,8 +585,14 @@
 
 ### 4.8.11
 
-- Reminder of notice: this is the End-of-Life update for LambDynamicLights on Minecraft 1.21.
+- Notice: this is the End-of-Life update for LambDynamicLights on Minecraft 1.21.
 - Fixed duplicate keybind corrupting `options.txt` ([#311](https://github.com/LambdAurora/LambDynamicLights/issues/311), [#386](https://github.com/LambdAurora/LambDynamicLights/issues/386)).
+
+### 4.8.12
+
+- Notice: this is the End-of-Life update for LambDynamicLights on Minecraft 1.21.
+- Backported some changes:
+  - Fix light sources not being properly cleaned up when turning off dynamic lighting ([#398](https://github.com/LambdAurora/LambDynamicLights/issues/398)).
 
 ## 4.9.0
 
@@ -647,6 +653,11 @@
 - Backported some changes:
   - Fixed duplicate keybind corrupting `options.txt` ([#311](https://github.com/LambdAurora/LambDynamicLights/issues/311), [#386](https://github.com/LambdAurora/LambDynamicLights/issues/386)).
 
+### 4.11.3
+
+- Backported some changes:
+  - Fix light sources not being properly cleaned up when turning off dynamic lighting ([#398](https://github.com/LambdAurora/LambDynamicLights/issues/398)).
+
 ## 4.12.0
 
 - Updated to Minecraft 26.2.
@@ -679,11 +690,20 @@
 
 - Fixed duplicate keybind corrupting `options.txt` ([#311](https://github.com/LambdAurora/LambDynamicLights/issues/311), [#386](https://github.com/LambdAurora/LambDynamicLights/issues/386)).
 
+### 4.12.3
+
+- Backported some changes:
+  - Fix light sources not being properly cleaned up when turning off dynamic lighting ([#398](https://github.com/LambdAurora/LambDynamicLights/issues/398)).
+
 ## 4.13.0
 
 - Updated to Minecraft 26.3.
 - Updated [SpruceUI].
 - Updated [Yumi Minecraft Libraries: Foundation].
+
+### 4.13.1
+
+- Fix light sources not being properly cleaned up when turning off dynamic lighting ([#398](https://github.com/LambdAurora/LambDynamicLights/issues/398)).
 
 [SpruceUI]: https://github.com/LambdAurora/SpruceUI "SpruceUI page"
 [pridelib]: https://github.com/Queerbric/pridelib "Pridelib page"
