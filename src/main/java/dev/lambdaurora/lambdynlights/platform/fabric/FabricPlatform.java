@@ -74,7 +74,7 @@ public final class FabricPlatform implements Platform {
 						ops, loadedData.data().get(ResourceConditions.CONDITIONS_KEY)
 				);
 
-				var lookupProvider = ((RegistryOpsAccessor) ops).getLookupProvider();
+				var lookupProvider = ((RegistryOpsAccessor) ops).getGetterProvider();
 
 				if (conditions.isSuccess()) {
 					return conditions.getOrThrow().test(lookupProvider);

@@ -41,13 +41,12 @@ import java.util.stream.Collectors;
  *
  * @param <L> the type of light source to load
  * @author LambdAurora
- * @version 4.6.0
+ * @version 4.14.0
  * @since 4.0.0
  */
 public abstract class LightSourceLoader<L> implements PreparableReloadListener {
 	protected static final String SILENCE_ERROR_KEY = "silence_error";
 
-	private final Minecraft client = Minecraft.getInstance();
 	private final ApplicationPredicate applicationPredicate;
 
 	protected final List<LoadedLightSourceResource> loadedLightSources = new ArrayList<>();
@@ -92,8 +91,10 @@ public abstract class LightSourceLoader<L> implements PreparableReloadListener {
 				}, prepareExecutor)
 				.thenCompose(synchronizer::wait)
 				.thenAcceptAsync((reloadState) -> {
-					if (this.client.level != null) {
-						this.apply(this.client.level.registryAccess());
+					var client = Minecraft.getInstance();
+
+					if (client.level != null) {
+						this.apply(client.level.registryAccess());
 					}
 				}, applyExecutor);
 	}

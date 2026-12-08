@@ -50,9 +50,9 @@ public class DynamicLightLevelDebugRenderer extends DynamicLightDebugRenderer {
 			return;
 		}
 
-		int startX = this.client.player.blockPosition().getX();
-		int startY = this.client.player.blockPosition().getY();
-		int startZ = this.client.player.blockPosition().getZ();
+		int startX = this.client().player.blockPosition().getX();
+		int startY = this.client().player.blockPosition().getY();
+		int startZ = this.client().player.blockPosition().getZ();
 		var pos = new BlockPos.MutableBlockPos();
 
 		if (lightDisplayRadius > 0) {

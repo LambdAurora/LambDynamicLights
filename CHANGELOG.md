@@ -705,6 +705,12 @@
 
 - Fix light sources not being properly cleaned up when turning off dynamic lighting ([#398](https://github.com/LambdAurora/LambDynamicLights/issues/398)).
 
+## 4.14.0
+
+- Updated to Minecraft 26.4.
+- Updated [SpruceUI].
+- Updated [Yumi Minecraft Libraries: Foundation].
+
 [SpruceUI]: https://github.com/LambdAurora/SpruceUI "SpruceUI page"
 [pridelib]: https://github.com/Queerbric/pridelib "Pridelib page"
 [Yumi Commons]: https://github.com/YumiProject/yumi-commons "Yumi Commons page"

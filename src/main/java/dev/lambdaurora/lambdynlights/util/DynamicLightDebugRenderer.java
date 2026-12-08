@@ -39,16 +39,19 @@ import java.util.function.Supplier;
  * Represents a debug renderer for dynamic lighting.
  *
  * @author LambdAurora
- * @version 4.9.0
+ * @version 4.14.0
  * @since 4.0.0
  */
 @Environment(EnvType.CLIENT)
 public abstract class DynamicLightDebugRenderer implements DebugRenderer.SimpleDebugRenderer {
-	final Minecraft client = Minecraft.getInstance();
 	final DynamicLightsConfig config;
 
 	public DynamicLightDebugRenderer(LambDynLights mod) {
 		this.config = mod.config;
+	}
+
+	final Minecraft client() {
+		return Minecraft.getInstance();
 	}
 
 	static void renderFaces(

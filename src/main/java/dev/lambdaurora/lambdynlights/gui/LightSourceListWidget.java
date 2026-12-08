@@ -327,13 +327,13 @@ public class LightSourceListWidget extends SpruceEntryListWidget<LightSourceList
 		/* Rendering */
 
 		@Override
-		protected void extractWidgetRenderState(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
-			this.forEach(widget -> widget.extractRenderState(graphics, mouseX, mouseY, delta));
+		protected void extractWidgetRenderState(SpruceGuiGraphics graphics) {
+			this.forEach(widget -> widget.extractRenderState(graphics));
 		}
 
 		@Override
-		protected void extractBackground(SpruceGuiGraphics graphics, int mouseX, int mouseY, float delta) {
-			this.background.extractRenderState(graphics, this, 0, mouseX, mouseY, delta);
+		protected void extractBackground(SpruceGuiGraphics graphics) {
+			this.background.extractRenderState(graphics, this, 0);
 		}
 
 		/* Narration */

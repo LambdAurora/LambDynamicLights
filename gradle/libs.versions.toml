@@ -1,19 +1,19 @@
 [versions]
-minecraft = "26.3"
-fabric-loader = "0.19.5"
-fabric-api = "0.160.0+26.3"
+minecraft = "26.4"
+fabric-loader = "0.20.1"
+fabric-api = "0.169.2+26.4"
 neoforge-loader = "12.0.0"
-neoforge-api = "26.2.0.88"
+neoforge-api = "26.3.0.119"
 mappings-parchment = "2024.07.28"
 
 # Dependencies
 yumi-commons = "2.0.0"
-yumi-mc-foundation = "1.1.3+26.2"
-spruceui = "12.0.0+26.3"
-pridelib = "1.8.0+26.3"
+yumi-mc-foundation = "1.2.1+26.4"
+spruceui = "13.0.0+26.4"
+pridelib = "1.9.0+26.4"
 
-modmenu = "21.0.0-beta.1"
-trinkets = "4.2.0+26.3"
+modmenu = "22.0.0-beta.2"
+trinkets = "4.3.0+26.4"
 accessories = "1.3.3-beta+1.21.8"
 sodium = "0.8.12+mc26.1.2"
 

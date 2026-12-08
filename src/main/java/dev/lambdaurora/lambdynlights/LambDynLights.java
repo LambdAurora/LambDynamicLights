@@ -40,7 +40,6 @@ import dev.yumi.mc.core.api.entrypoint.client.ClientModInitializer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.FireflyParticle;
 import net.minecraft.client.particle.Particle;
@@ -56,6 +55,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockAndLightGetter;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Unmodifiable;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
@@ -73,7 +73,7 @@ import java.util.function.Predicate;
  * Represents the LambDynamicLights mod.
  *
  * @author LambdAurora
- * @version 4.10.0
+ * @version 4.14.0
  * @since 1.0.0
  */
 @ApiStatus.Internal
@@ -152,8 +152,6 @@ public class LambDynLights implements ClientModInitializer, DynamicLightsContext
 
 		platform.getTagLoadedEvent().register(this::onTagsLoaded);
 
-		this.registerDebugEntries();
-
 		this.initializeApi();
 	}
 
@@ -195,6 +193,11 @@ public class LambDynLights implements ClientModInitializer, DynamicLightsContext
 	@Override
 	public DynamicLightBehaviorManager dynamicLightBehaviorManager() {
 		return this.dynamicLightBehaviorSources;
+	}
+
+	@Contract(pure = true)
+	public @Nullable ChunkRebuildScheduler chunkRebuildScheduler() {
+		return this.chunkRebuildScheduler;
 	}
 
 	/**
@@ -270,68 +273,6 @@ public class LambDynLights implements ClientModInitializer, DynamicLightsContext
 		}
 
 		return mode;
-	}
-
-	private void registerDebugEntries() {
-		final var debugPrefix = ChatFormatting.LIGHT_PURPLE + "[LDL] " + ChatFormatting.RESET;
-		final var debugGroup = id("debug");
-
-		DebugScreenEntries.register(id("dynamic_light_sources"),
-				(displayer, level, clientChunk, serverChunk) -> {
-					int sourceUpdatedLastTick = 0;
-
-					if (this.chunkRebuildScheduler != null) {
-						sourceUpdatedLastTick = this.chunkRebuildScheduler.getSourceUpdatedLastTick();
-					}
-
-					var builder = new StringBuilder(debugPrefix + "Dynamic Light Sources: ");
-					builder.append(this.getLightSourcesCount())
-							.append(" (Occupying ")
-							.append(this.engine.getLastEntryCount())
-							.append('/')
-							.append(this.engine.getSize())
-							.append(" ; Updated: ")
-							.append(sourceUpdatedLastTick);
-
-					if (!this.config.getDynamicLightsMode().isEnabled()) {
-						builder.append(" ; ");
-						builder.append(ChatFormatting.RED);
-						builder.append("Disabled");
-						builder.append(ChatFormatting.RESET);
-					}
-
-					builder.append(')');
-					displayer.addToGroup(debugGroup, builder.toString());
-				}
-		);
-		DebugScreenEntries.register(
-				id("spatial_lookup"),
-				(displayer, level, clientChunk, serverChunk) -> {
-					displayer.addToGroup(debugGroup, debugPrefix + "Compute Spatial Lookup Timing: %.3fms (avg. 40t)"
-							.formatted(this.engine.getComputeSpatialLookupTime() / 1_000_000.f));
-				}
-		);
-		DebugScreenEntries.register(
-				id("chunk_rebuild_scheduler"),
-				(displayer, level, clientChunk, serverChunk) -> {
-					if (this.chunkRebuildScheduler != null) {
-						this.chunkRebuildScheduler.appendF3Debug(line ->
-								displayer.addToGroup(debugGroup, debugPrefix + line)
-						);
-					}
-				}
-		);
-		DebugScreenEntries.register(
-				id("dynamic_light_at_feet"),
-				(displayer, level, clientChunk, serverChunk) -> {
-					var player = Minecraft.getInstance().player;
-
-					if (player != null) {
-						displayer.addToGroup(debugGroup, debugPrefix + "Dynamic Light At Feet: %.3f"
-								.formatted(this.engine.getDynamicLightLevel(player.blockPosition())));
-					}
-				}
-		);
 	}
 
 	public void onTagsLoaded(HolderLookup.Provider registries) {

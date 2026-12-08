@@ -111,7 +111,7 @@ public final class DynamicLightingEngine implements CellHasher {
 			}
 		}
 
-		return Mth.clamp(result, 0, 15);
+		return Math.clamp(result, 0, 15);
 	}
 
 	/**

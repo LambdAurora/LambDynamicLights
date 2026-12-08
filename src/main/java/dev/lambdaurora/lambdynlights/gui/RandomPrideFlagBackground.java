@@ -10,7 +10,6 @@
 package dev.lambdaurora.lambdynlights.gui;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import dev.lambdaurora.spruceui.background.Background;
 import dev.lambdaurora.spruceui.background.SimpleColorBackground;
 import dev.lambdaurora.spruceui.render.SpruceGuiGraphics;
@@ -24,9 +23,9 @@ import io.github.queerbric.pride.shape.PrideFlagShape;
 import io.github.queerbric.pride.shape.VerticalPrideFlagShape;
 import it.unimi.dsi.fastutil.ints.IntList;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.gui.render.TextureSetup;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -41,7 +40,7 @@ import java.util.Random;
  * If you have an issue with this, I don't care.
  *
  * @author LambdAurora
- * @version 4.13.0
+ * @version 4.14.0
  * @since 2.1.0
  */
 public final class RandomPrideFlagBackground implements Background {
@@ -64,7 +63,7 @@ public final class RandomPrideFlagBackground implements Background {
 	}
 
 	@Override
-	public void extractRenderState(SpruceGuiGraphics graphics, SpruceWidget widget, int vOffset, int mouseX, int mouseY, float delta) {
+	public void extractRenderState(SpruceGuiGraphics graphics, SpruceWidget widget, int vOffset) {
 		int x = widget.getX();
 		int y = widget.getY();
 		int width = widget.getWidth();
@@ -72,7 +71,7 @@ public final class RandomPrideFlagBackground implements Background {
 
 		if (this.getShape() instanceof HorizontalPrideFlagShape(var colors)) {
 			graphics.addGuiElement(new SlantedPrideFlagRenderState(
-					RenderPipelines.GUI, TextureSetup.noTexture(),
+					GuiPipeline.DEFAULT, TextureSetup.noTexture(),
 					graphics.pose(),
 					x, y, width, height,
 					colors,
@@ -90,7 +89,7 @@ public final class RandomPrideFlagBackground implements Background {
 			this.flag.extractRenderState(graphics.vanilla(), x, y, width, height);
 		}
 
-		SECOND_LAYER.extractRenderState(graphics, widget, vOffset, mouseX, mouseY, delta);
+		SECOND_LAYER.extractRenderState(graphics, widget, vOffset);
 
 		if (this.nuhUh) {
 			var text = Component.literal("Nuh uh, you're not going to remove this, try harder :3c");
@@ -157,7 +156,7 @@ public final class RandomPrideFlagBackground implements Background {
 	}
 
 	public record SlantedPrideFlagRenderState(
-			RenderPipeline pipeline, TextureSetup textureSetup,
+			GuiPipeline pipeline, TextureSetup textureSetup,
 			Matrix3x2f pose,
 			int x, int y,
 			int width, int height,
@@ -165,7 +164,7 @@ public final class RandomPrideFlagBackground implements Background {
 			@Nullable ScreenRectangle scissorArea, @Nullable ScreenRectangle bounds
 	) implements GuiElementRenderState {
 		public SlantedPrideFlagRenderState(
-				RenderPipeline pipeline, TextureSetup textureSetup,
+				GuiPipeline pipeline, TextureSetup textureSetup,
 				Matrix3x2f pose,
 				int x, int y,
 				int width, int height,
