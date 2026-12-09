@@ -13,15 +13,18 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Brightness;
 import net.minecraft.util.Util;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.Range;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 
 /**
@@ -98,7 +101,10 @@ public sealed interface ItemLuminance permits ItemLuminance.Value, ItemLuminance
 	}
 
 	/**
-	 * Represents an item luminance value that's derived from the referenced block's default state.
+	 * Represents an item luminance value that's derived from the referenced block.
+	 * <p>
+	 * As an item carries no placement context, the lowest luminance across all the block's states is used,
+	 * so blocks that only emit light in some states (such as lit or waterlogged) do not glow as items.
 	 *
 	 * @param block the referenced block
 	 */
@@ -125,16 +131,22 @@ public sealed interface ItemLuminance permits ItemLuminance.Value, ItemLuminance
 
 		@Override
 		public @Range(from = 0, to = 15) int getLuminance(ItemStack stack) {
-			return this.block.defaultBlockState().getLightEmission();
+			return BlockSelf.getMinimumLuminance(this.block);
 		}
 	}
 
 	/**
 	 * Represents the item luminance value that's derived from the block the item represents.
+	 * <p>
+	 * As an item carries no placement context, the lowest luminance across all the block's states is used,
+	 * so blocks that only emit light in some states (such as lit or waterlogged) do not glow as items.
+	 * If the stack carries a {@code BLOCK_STATE} component, the luminance of the state it describes is used instead.
 	 */
 	final class BlockSelf implements ItemLuminance {
 		public static final BlockSelf INSTANCE = new BlockSelf();
 		public static final MapCodec<BlockSelf> CODEC = MapCodec.unit(INSTANCE);
+
+		private static final Map<Block, Integer> MINIMUM_LUMINANCE = new ConcurrentHashMap<>();
 
 		private BlockSelf() {}
 
@@ -145,7 +157,31 @@ public sealed interface ItemLuminance permits ItemLuminance.Value, ItemLuminance
 
 		@Override
 		public @Range(from = 0, to = 15) int getLuminance(ItemStack stack) {
-			return Block.byItem(stack.getItem()).defaultBlockState().getLightEmission();
+			var block = Block.byItem(stack.getItem());
+			var component = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY);
+
+			if (!component.isEmpty()) {
+				return component.apply(block.defaultBlockState()).getLightEmission();
+			}
+
+			return getMinimumLuminance(block);
+		}
+
+		static int getMinimumLuminance(Block block) {
+			return MINIMUM_LUMINANCE.computeIfAbsent(block, BlockSelf::computeMinimumLuminance);
+		}
+
+		private static int computeMinimumLuminance(Block block) {
+			int luminance = 15;
+
+			for (var state : block.getStateDefinition().getPossibleStates()) {
+				luminance = Math.min(luminance, state.getLightEmission());
+				if (luminance == 0) {
+					break;
+				}
+			}
+
+			return luminance;
 		}
 	}
 

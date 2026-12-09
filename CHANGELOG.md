@@ -710,6 +710,8 @@
 - Updated to Minecraft 26.4.
 - Updated [SpruceUI].
 - Updated [Yumi Minecraft Libraries: Foundation].
+- Fixed sea pickles and campfires emitting dynamic light when held or thrown ([#405](https://github.com/LambdAurora/LambDynamicLights/issues/405)).
+  - Items whose block only emits light in some states (such as lit or waterlogged) no longer glow as items, while blocks that emit light in every state (such as conduits) are unchanged.
 
 [SpruceUI]: https://github.com/LambdAurora/SpruceUI "SpruceUI page"
 [pridelib]: https://github.com/Queerbric/pridelib "Pridelib page"
