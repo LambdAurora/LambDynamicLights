@@ -711,6 +711,11 @@
 - Updated [SpruceUI].
 - Updated [Yumi Minecraft Libraries: Foundation].
 
+### 4.14.1
+
+- Fixed NeoForge crash ([#407](https://github.com/LambdAurora/LambDynamicLights/issues/407)).
+- Updated [Yumi Minecraft Libraries: Foundation].
+
 [SpruceUI]: https://github.com/LambdAurora/SpruceUI "SpruceUI page"
 [pridelib]: https://github.com/Queerbric/pridelib "Pridelib page"
 [Yumi Commons]: https://github.com/YumiProject/yumi-commons "Yumi Commons page"

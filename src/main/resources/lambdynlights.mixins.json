@@ -7,7 +7,6 @@
 		"BrightnessGetterMixin",
 		"ClientLevelMixin",
 		"DebugRendererMixin",
-		"DebugScreenEntriesMixin",
 		"DebugScreenOverlayMixin",
 		"EntityRendererMixin",
 		"EntityTypeMixin",

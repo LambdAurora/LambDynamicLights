@@ -29,6 +29,7 @@ val fabricApiModules = listOf(
 	fabricApi.module("fabric-resource-loader-v1", libs.versions.fabric.api.get()),
 	fabricApi.module("fabric-resource-conditions-api-v1", libs.versions.fabric.api.get()),
 )
+val initEntrypoint = "dev.lambdaurora.lambdynlights.LambDynLights::INSTANCE"
 
 val neoforge = sourceSets.create("neoforge") {
 	this.compileClasspath += sourceSets.main.get().compileClasspath
@@ -37,7 +38,8 @@ val neoforge = sourceSets.create("neoforge") {
 
 tasks.generateFmj.configure {
 	val fmj = this.fmj.get()
-		.withEntrypoints("yumi:client_init", "dev.lambdaurora.lambdynlights.LambDynLights::INSTANCE")
+		.withEntrypoints("yumi:client_init", initEntrypoint)
+		.withEntrypoints("yumi:client_bootstrap", initEntrypoint)
 		.withEntrypoints("lambdynlights:platform", "dev.lambdaurora.lambdynlights.platform.fabric.FabricPlatform")
 		.withEntrypoints("modmenu", "dev.lambdaurora.lambdynlights.LambDynLightsModMenu")
 		.withEntrypoints("sodium:config_api_user", "dev.lambdaurora.lambdynlights.compat.SodiumCompat")
@@ -61,7 +63,8 @@ lambdamcdev {
 		nmt {
 			fmj.copyTo(this)
 			withLoaderVersion("[2,)")
-			withYumiEntrypoints("yumi:client_init", "dev.lambdaurora.lambdynlights.LambDynLights::INSTANCE")
+			withYumiEntrypoints("yumi:client_init", initEntrypoint)
+			withYumiEntrypoints("yumi:client_bootstrap", initEntrypoint)
 			withYumiEntrypoints("lambdynlights:platform", "dev.lambdaurora.lambdynlights.platform.neoforge.NeoForgePlatform::INSTANCE")
 			withAccessTransformer("META-INF/accesstransformer.cfg")
 			withMixins("lambdynlights.mixins.json", "lambdynlights.lightsource.mixins.json")

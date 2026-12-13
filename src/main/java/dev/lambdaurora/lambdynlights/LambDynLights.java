@@ -17,6 +17,7 @@ import dev.lambdaurora.lambdynlights.api.behavior.DynamicLightBehaviorManager;
 import dev.lambdaurora.lambdynlights.api.entity.EntityLightSourceManager;
 import dev.lambdaurora.lambdynlights.api.item.ItemLightSourceManager;
 import dev.lambdaurora.lambdynlights.compat.CompatLayer;
+import dev.lambdaurora.lambdynlights.debug.LambDynLightsDebugEntries;
 import dev.lambdaurora.lambdynlights.engine.DynamicLightBehaviorSources;
 import dev.lambdaurora.lambdynlights.engine.DynamicLightingEngine;
 import dev.lambdaurora.lambdynlights.engine.TickMode;
@@ -36,10 +37,12 @@ import dev.yumi.mc.core.api.CrashReportEvents;
 import dev.yumi.mc.core.api.ModContainer;
 import dev.yumi.mc.core.api.YumiMods;
 import dev.yumi.mc.core.api.entrypoint.EntrypointContainer;
+import dev.yumi.mc.core.api.entrypoint.client.ClientModBootstrapInitializer;
 import dev.yumi.mc.core.api.entrypoint.client.ClientModInitializer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.FireflyParticle;
 import net.minecraft.client.particle.Particle;
@@ -77,7 +80,7 @@ import java.util.function.Predicate;
  * @since 1.0.0
  */
 @ApiStatus.Internal
-public class LambDynLights implements ClientModInitializer, DynamicLightsContext {
+public class LambDynLights implements ClientModInitializer, ClientModBootstrapInitializer, DynamicLightsContext {
 	private static final Logger LOGGER = LoggerFactory.getLogger("LambDynamicLights");
 	public static final LambDynLights INSTANCE = new LambDynLights();
 
@@ -119,6 +122,11 @@ public class LambDynLights implements ClientModInitializer, DynamicLightsContext
 	private int dynamicLightSourcesCount = 0;
 
 	private LambDynLights() {}
+
+	@Override
+	public void onBootstrapClient(ModContainer mod) {
+		LambDynLightsDebugEntries.bootstrap(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY);
+	}
 
 	@Override
 	public void onInitializeClient(ModContainer mod) {

@@ -17,7 +17,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.components.debug.DebugGroup;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.core.Registry;
-import net.minecraft.core.WritableRegistry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 
@@ -34,7 +33,7 @@ public final class LambDynLightsDebugEntries {
 			.withAccentColor(TextColor.LIGHT_PURPLE.getValue())
 			.build();
 
-	public static void bootstrap(WritableRegistry<DebugScreenEntry> registry) {
+	public static void bootstrap(Registry<DebugScreenEntry> registry) {
 		Registry.register(registry, LambDynLights.id("dynamic_light_sources"), new DynamicLightSourcesDebugEntry());
 		Registry.register(registry, LambDynLights.id("spatial_lookup"), new SpatialLookupDebugEntry());
 		Registry.register(registry, LambDynLights.id("chunk_rebuild_scheduler"), new ChunkRebuildSchedulerDebugEntry());
