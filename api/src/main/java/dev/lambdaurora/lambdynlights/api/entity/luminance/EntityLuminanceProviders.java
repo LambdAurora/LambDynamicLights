@@ -42,6 +42,7 @@ public final class EntityLuminanceProviders {
 		register("water_sensitive", WaterSensitiveEntityLuminance.CODEC);
 		register("wet_sensitive", WetSensitiveEntityLuminance.CODEC);
 		register("set_water_state", SetWaterStateEntityLuminanceProvider.CODEC);
+		register("data_components_matchers", MatchingDataComponentEntityLuminanceProvider.CODEC);
 
 		register("arrow/derived_from_self_item", ArrowItemDerivedLuminance.CODEC);
 		register("cube_mob_squish", CubeMobSquishLuminance.CODEC);

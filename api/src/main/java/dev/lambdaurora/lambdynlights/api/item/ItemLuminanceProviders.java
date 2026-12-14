@@ -42,6 +42,7 @@ public final class ItemLuminanceProviders {
 		register("water_sensitive", WaterSensitiveItemLuminanceProvider.CODEC);
 		register("wet_sensitive", WetSensitiveItemLuminanceProvider.CODEC);
 		register("set_water_state", SetWaterStateItemLuminanceProvider.CODEC);
+		register("data_components_matchers", MatchingDataComponentItemLuminanceProvider.CODEC);
 
 		register("block_self", BlockSelfItemLuminanceProvider.CODEC);
 	}
