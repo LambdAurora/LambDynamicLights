@@ -15,8 +15,9 @@ import dev.lambdaurora.lambdynlights.LambDynLights;
 import dev.lambdaurora.lambdynlights.LambDynLightsConstants;
 import dev.lambdaurora.lambdynlights.api.entity.EntityLightSource;
 import dev.lambdaurora.lambdynlights.api.entity.EntityLightSourceManager;
-import dev.lambdaurora.lambdynlights.api.entity.luminance.EntityLuminance;
+import dev.lambdaurora.lambdynlights.api.entity.luminance.EntityLuminanceProviders;
 import dev.lambdaurora.lambdynlights.api.item.ItemLightSourceManager;
+import dev.lambdaurora.lambdynlights.api.luminance.LuminanceProvider;
 import dev.lambdaurora.lambdynlights.resource.LightSourceLoader;
 import dev.lambdaurora.lambdynlights.resource.LoadedLightSourceResource;
 import dev.lambdaurora.lambdynlights.resource.entity.luminance.CreeperLuminance;
@@ -25,8 +26,10 @@ import dev.lambdaurora.lambdynlights.resource.item.ItemLightSources;
 import dev.yumi.commons.event.Event;
 import dev.yumi.mc.core.api.YumiEvents;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Unmodifiable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -35,30 +38,14 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Represents an entity light source manager.
- *
- * @author LambdAurora
- * @version 4.6.0
- * @since 4.0.0
- */
+/// Represents an entity light source manager.
+///
+/// @author LambdAurora
+/// @version 5.0.0
+/// @since 4.0.0
 public final class EntityLightSources extends LightSourceLoader<EntityLightSource> implements EntityLightSourceManager {
 	private static final Logger LOGGER = LoggerFactory.getLogger("LambDynamicLights|EntityLightSources");
 	private static final List<Identifier> RESOURCE_RELOADER_DEPENDENCIES = List.of(ItemLightSources.RESOURCE_RELOADER_ID);
-
-	public static final EntityLuminance.Type CREEPER = EntityLuminance.Type.registerSimple(
-			LambDynLights.id("creeper"), CreeperLuminance.INSTANCE
-	);
-
-	public static final EntityLuminance.Type DISPLAY = EntityLuminance.Type.register(
-			LambDynLights.id("display"), DisplayEntityLuminance.CODEC
-	);
-	public static final EntityLuminance.Type BLOCK_DISPLAY = EntityLuminance.Type.registerSimple(
-			LambDynLights.id("display/block"), DisplayEntityLuminance.BlockDisplayLuminance.INSTANCE
-	);
-	public static final EntityLuminance.Type ITEM_DISPLAY = EntityLuminance.Type.registerSimple(
-			LambDynLights.id("display/item"), DisplayEntityLuminance.ItemDisplayLuminance.INSTANCE
-	);
 
 	private final Event<Identifier, OnRegister> onRegisterEvent = YumiEvents.EVENTS.create(OnRegister.class);
 	private final ItemLightSourceManager itemLightSourceManager;
@@ -132,6 +119,33 @@ public final class EntityLightSources extends LightSourceLoader<EntityLightSourc
 
 	@Override
 	public int getLuminance(Entity entity) {
+		var context = new LuminanceProvider.Context<Entity>() {
+			@Override
+			public Entity source() {
+				return entity;
+			}
+
+			@Override
+			public DataComponentGetter dataComponentView() {
+				return entity;
+			}
+
+			@Override
+			public boolean isUnderWater() {
+				return entity.isUnderWater();
+			}
+
+			@Override
+			public boolean isWet() {
+				return entity.isInWaterOrRain();
+			}
+
+			@Override
+			public int getItemLuminance(ItemStack stack) {
+				return itemLightSourceManager.getLuminance(stack, this.isUnderWater());
+			}
+		};
+
 		int luminance = 0;
 
 		for (var data : this.lightSources) {
@@ -139,10 +153,17 @@ public final class EntityLightSources extends LightSourceLoader<EntityLightSourc
 				// We already achieved the maximum light value, no need to execute the other luminance providers.
 				break;
 			} else if (data.predicate().test(entity)) {
-				luminance = Math.max(luminance, data.getLuminance(this.itemLightSourceManager, entity));
+				luminance = Math.max(luminance, data.getLuminance(context));
 			}
 		}
 
 		return luminance;
+	}
+
+	static {
+		EntityLuminanceProviders.REGISTRY.register(LambDynLights.id("creeper"), CreeperLuminance.CODEC);
+		EntityLuminanceProviders.REGISTRY.register(LambDynLights.id("display"), DisplayEntityLuminance.CODEC);
+		EntityLuminanceProviders.REGISTRY.register(LambDynLights.id("display/block"), DisplayEntityLuminance.BlockDisplayLuminance.CODEC);
+		EntityLuminanceProviders.REGISTRY.register(LambDynLights.id("display/item"), DisplayEntityLuminance.ItemDisplayLuminance.CODEC);
 	}
 }

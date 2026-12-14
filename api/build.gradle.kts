@@ -20,6 +20,10 @@ dependencies {
 	include(libs.yumi.commons.event)
 }
 
+loom {
+	splitEnvironmentSourceSets()
+}
+
 lambdamcdev {
 	namespace = Constants.NAMESPACE + "_api"
 

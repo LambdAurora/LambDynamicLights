@@ -10,13 +10,15 @@
 package dev.lambdaurora.lambdynlights.api.data;
 
 import dev.lambdaurora.lambdynlights.api.entity.EntityLightSource;
-import dev.lambdaurora.lambdynlights.api.entity.luminance.EntityLuminance;
+import dev.lambdaurora.lambdynlights.api.entity.luminance.EntityListLuminanceProvider;
+import dev.lambdaurora.lambdynlights.api.luminance.LuminanceProvider;
 import net.minecraft.advancements.predicates.entity.EntityTypePredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.HolderSet;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 
 import java.util.List;
@@ -26,7 +28,7 @@ import java.util.concurrent.CompletableFuture;
  * Provides the means to generate entity light source JSON files via data-generation.
  *
  * @author LambdAurora, Thomas Glasser
- * @version 4.1.0
+ * @version 5.0.0
  * @since 4.1.0
  */
 public abstract class EntityLightSourceDataProvider
@@ -56,13 +58,14 @@ public abstract class EntityLightSourceDataProvider
 		 * @param key the name of the JSON file
 		 * @param predicate the predicate to select which entities emit the given luminance
 		 * @param luminances the luminance sources
-		 * @see #add(String, EntityLightSource.EntityPredicate, EntityLuminance...)
+		 * @see #add(String, EntityLightSource.EntityPredicate, LuminanceProvider...)
 		 */
-		public void add(
+		@SafeVarargs
+		public final void add(
 				Identifier key,
-				EntityLightSource.EntityPredicate predicate, EntityLuminance... luminances
+				EntityLightSource.EntityPredicate predicate, LuminanceProvider<Entity>... luminances
 		) {
-			this.add(key, new EntityLightSource(predicate, List.of(luminances)));
+			this.add(key, new EntityLightSource(predicate, new EntityListLuminanceProvider(List.of(luminances))));
 		}
 
 		/**
@@ -71,11 +74,12 @@ public abstract class EntityLightSourceDataProvider
 		 * @param key the name of the JSON file within the default namespace
 		 * @param predicate the predicate to select which entities emit the given luminance
 		 * @param luminances the luminance sources
-		 * @see #add(Identifier, EntityLightSource.EntityPredicate, EntityLuminance...)
+		 * @see #add(Identifier, EntityLightSource.EntityPredicate, LuminanceProvider...)
 		 */
-		public void add(
+		@SafeVarargs
+		public final void add(
 				String key,
-				EntityLightSource.EntityPredicate predicate, EntityLuminance... luminances
+				EntityLightSource.EntityPredicate predicate, LuminanceProvider<Entity>... luminances
 		) {
 			this.add(this.idOf(key), predicate, luminances);
 		}
@@ -85,13 +89,14 @@ public abstract class EntityLightSourceDataProvider
 		 *
 		 * @param key the name of the JSON file
 		 * @param type the entity type which emits the given luminance
-		 * @param luminances the luminances to use
-		 * @see #add(String, List, EntityLuminance...)
-		 * @see #add(String, EntityType, EntityLuminance...)
-		 * @see #add(String, List, EntityLuminance...)
-		 * @see #add(EntityType, EntityLuminance...)
+		 * @param luminances the luminance to use
+		 * @see #add(String, List, LuminanceProvider...)
+		 * @see #add(String, EntityType, LuminanceProvider...)
+		 * @see #add(String, List, LuminanceProvider...)
+		 * @see #add(EntityType, LuminanceProvider...)
 		 */
-		public void add(Identifier key, EntityType<?> type, EntityLuminance... luminances) {
+		@SafeVarargs
+		public final void add(Identifier key, EntityType<?> type, LuminanceProvider<Entity>... luminances) {
 			this.add(key, EntityLightSource.EntityPredicate.builder().of(this.entityTypeLookup(), type).build(), luminances);
 		}
 
@@ -100,14 +105,15 @@ public abstract class EntityLightSourceDataProvider
 		 *
 		 * @param key the name of the JSON file
 		 * @param types the entity types which emit the given luminance
-		 * @param luminances the luminances to use
-		 * @see #add(Identifier, EntityType, EntityLuminance...)
-		 * @see #add(String, EntityType, EntityLuminance...)
-		 * @see #add(String, List, EntityLuminance...)
-		 * @see #add(EntityType, EntityLuminance...)
+		 * @param luminances the luminance to use
+		 * @see #add(Identifier, EntityType, LuminanceProvider...)
+		 * @see #add(String, EntityType, LuminanceProvider...)
+		 * @see #add(String, List, LuminanceProvider...)
+		 * @see #add(EntityType, LuminanceProvider...)
 		 */
+		@SafeVarargs
 		@SuppressWarnings("deprecation")
-		public void add(Identifier key, List<EntityType<?>> types, EntityLuminance... luminances) {
+		public final void add(Identifier key, List<EntityType<?>> types, LuminanceProvider<Entity>... luminances) {
 			var holderSet = HolderSet.direct(EntityType::builtInRegistryHolder, types);
 
 			this.add(
@@ -122,13 +128,14 @@ public abstract class EntityLightSourceDataProvider
 		 *
 		 * @param key the name of the JSON file within the default namespace
 		 * @param type the entity type which emits the given luminance
-		 * @param luminances the luminances to use
-		 * @see #add(Identifier, EntityType, EntityLuminance...)
-		 * @see #add(Identifier, List, EntityLuminance...)
-		 * @see #add(String, List, EntityLuminance...)
-		 * @see #add(EntityType, EntityLuminance...)
+		 * @param luminances the luminance to use
+		 * @see #add(Identifier, EntityType, LuminanceProvider...)
+		 * @see #add(Identifier, List, LuminanceProvider...)
+		 * @see #add(String, List, LuminanceProvider...)
+		 * @see #add(EntityType, LuminanceProvider...)
 		 */
-		public void add(String key, EntityType<?> type, EntityLuminance... luminances) {
+		@SafeVarargs
+		public final void add(String key, EntityType<?> type, LuminanceProvider<Entity>... luminances) {
 			this.add(this.idOf(key), type, luminances);
 		}
 
@@ -137,14 +144,15 @@ public abstract class EntityLightSourceDataProvider
 		 *
 		 * @param key the name of the JSON file within the default namespace
 		 * @param types the entity types which emit the given luminance
-		 * @param luminances the luminances to use
-		 * @see #add(Identifier, EntityType, EntityLuminance...)
-		 * @see #add(Identifier, List, EntityLuminance...)
-		 * @see #add(String, EntityType, EntityLuminance...)
-		 * @see #add(EntityType, EntityLuminance...)
+		 * @param luminances the luminance to use
+		 * @see #add(Identifier, EntityType, LuminanceProvider...)
+		 * @see #add(Identifier, List, LuminanceProvider...)
+		 * @see #add(String, EntityType, LuminanceProvider...)
+		 * @see #add(EntityType, LuminanceProvider...)
 		 */
-		public void add(
-				String key, List<EntityType<?>> types, EntityLuminance... luminances
+		@SafeVarargs
+		public final void add(
+				String key, List<EntityType<?>> types, LuminanceProvider<Entity>... luminances
 		) {
 			this.add(this.idOf(key), types, luminances);
 		}
@@ -155,14 +163,15 @@ public abstract class EntityLightSourceDataProvider
 		 * The key is derived from the entity type's identifier following the rules of {@link #deriveId(Identifier)}.
 		 *
 		 * @param type the entity type which emits the given luminance
-		 * @param luminances the luminances to use
-		 * @see #add(Identifier, EntityType, EntityLuminance...)
-		 * @see #add(Identifier, List, EntityLuminance...)
-		 * @see #add(String, EntityType, EntityLuminance...)
-		 * @see #add(String, List, EntityLuminance...)
+		 * @param luminances the luminance to use
+		 * @see #add(Identifier, EntityType, LuminanceProvider...)
+		 * @see #add(Identifier, List, LuminanceProvider...)
+		 * @see #add(String, EntityType, LuminanceProvider...)
+		 * @see #add(String, List, LuminanceProvider...)
 		 */
+		@SafeVarargs
 		@SuppressWarnings("deprecation")
-		public void add(EntityType<?> type, EntityLuminance... luminances) {
+		public final void add(EntityType<?> type, LuminanceProvider<Entity>... luminances) {
 			var typeId = type.builtInRegistryHolder().key().identifier();
 			this.add(this.deriveId(typeId), type, luminances);
 		}
@@ -172,12 +181,13 @@ public abstract class EntityLightSourceDataProvider
 		 *
 		 * @param key the name of the JSON file
 		 * @param tag the tag that selects the entity types which emit the given luminance
-		 * @param luminances the luminances to use
-		 * @see #add(String, TagKey, EntityLuminance...)
-		 * @see #add(TagKey, EntityLuminance...)
+		 * @param luminances the luminance to use
+		 * @see #add(String, TagKey, LuminanceProvider...)
+		 * @see #add(TagKey, LuminanceProvider...)
 		 */
-		public void add(
-				Identifier key, TagKey<EntityType<?>> tag, EntityLuminance... luminances
+		@SafeVarargs
+		public final void add(
+				Identifier key, TagKey<EntityType<?>> tag, LuminanceProvider<Entity>... luminances
 		) {
 			this.add(key, EntityLightSource.EntityPredicate.builder().of(this.entityTypeLookup(), tag).build(), luminances);
 		}
@@ -187,12 +197,13 @@ public abstract class EntityLightSourceDataProvider
 		 *
 		 * @param key the name of the JSON file
 		 * @param tag the tag that selects the entity types which emit the given luminance
-		 * @param luminances the luminances to use
-		 * @see #add(Identifier, TagKey, EntityLuminance...)
-		 * @see #add(TagKey, EntityLuminance...)
+		 * @param luminances the luminance to use
+		 * @see #add(Identifier, TagKey, LuminanceProvider...)
+		 * @see #add(TagKey, LuminanceProvider...)
 		 */
-		public void add(
-				String key, TagKey<EntityType<?>> tag, EntityLuminance... luminances
+		@SafeVarargs
+		public final void add(
+				String key, TagKey<EntityType<?>> tag, LuminanceProvider<Entity>... luminances
 		) {
 			this.add(this.idOf(key), tag, luminances);
 		}
@@ -203,11 +214,12 @@ public abstract class EntityLightSourceDataProvider
 		 * The key is derived from the tag's identifier following the rules of {@link #deriveId(Identifier)}.
 		 *
 		 * @param tag the tag that selects the entity types which emit the given luminance
-		 * @param luminances the luminances to use
-		 * @see #add(Identifier, TagKey, EntityLuminance...)
-		 * @see #add(String, TagKey, EntityLuminance...)
+		 * @param luminances the luminance to use
+		 * @see #add(Identifier, TagKey, LuminanceProvider...)
+		 * @see #add(String, TagKey, LuminanceProvider...)
 		 */
-		public void add(TagKey<EntityType<?>> tag, EntityLuminance... luminances) {
+		@SafeVarargs
+		public final void add(TagKey<EntityType<?>> tag, LuminanceProvider<Entity>... luminances) {
 			this.add(this.deriveId(tag.location()), tag, luminances);
 		}
 	}

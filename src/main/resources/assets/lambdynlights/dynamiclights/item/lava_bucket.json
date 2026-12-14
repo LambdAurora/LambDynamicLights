@@ -3,8 +3,10 @@
 		"items": "minecraft:lava_bucket"
 	},
 	"luminance": {
-		"type": "block",
-		"block": "minecraft:lava"
-	},
-	"water_sensitive": true
+		"type": "lambdynlights:water_sensitive",
+		"out_of_water": {
+			"type": "lambdynlights:block",
+			"state": "minecraft:lava"
+		}
+	}
 }

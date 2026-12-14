@@ -9,32 +9,32 @@
 
 package dev.lambdaurora.lambdynlights.api.entity.luminance;
 
-import dev.lambdaurora.lambdynlights.api.item.ItemLightSourceManager;
+import com.mojang.serialization.MapCodec;
+import dev.lambdaurora.lambdynlights.api.luminance.LuminanceProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import org.jetbrains.annotations.Range;
 
-/**
- * Provides the luminance value derived from the item of an arrow projectile.
- *
- * @author LambdAurora
- * @version 4.0.0
- * @since 4.0.0
- */
-public final class ArrowItemDerivedLuminance implements EntityLuminance {
+/// Provides the luminance value derived from the item of an arrow projectile.
+///
+/// @author LambdAurora
+/// @version 5.0.0
+/// @since 4.0.0
+public final class ArrowItemDerivedLuminance implements LuminanceProvider<Entity> {
 	public static final ArrowItemDerivedLuminance INSTANCE = new ArrowItemDerivedLuminance();
+	public static final MapCodec<ArrowItemDerivedLuminance> CODEC = MapCodec.unit(INSTANCE);
 
 	private ArrowItemDerivedLuminance() {}
 
 	@Override
-	public Type type() {
-		return Type.ARROW_ITEM_DERIVED;
+	public MapCodec<ArrowItemDerivedLuminance> type() {
+		return CODEC;
 	}
 
 	@Override
-	public @Range(from = 0, to = 15) int getLuminance(ItemLightSourceManager itemLightSourceManager, Entity entity) {
-		if (entity instanceof AbstractArrow arrow) {
-			return itemLightSourceManager.getLuminance(arrow.getPickupItemStackOrigin(), entity.isUnderWater());
+	public @Range(from = 0, to = 15) int getLuminance(Context<Entity> context) {
+		if (context.source() instanceof AbstractArrow arrow) {
+			return context.getItemLuminance(arrow.getPickupItemStackOrigin());
 		}
 
 		return 0;

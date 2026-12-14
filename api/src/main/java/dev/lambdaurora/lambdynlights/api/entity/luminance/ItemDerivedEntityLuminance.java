@@ -39,7 +39,7 @@ public record ItemDerivedEntityLuminance(
 		ItemStack item,
 		boolean includeRain,
 		Optional<Always> always
-) implements EntityLuminance {
+) {
 	public static final MapCodec<ItemDerivedEntityLuminance> CODEC = RecordCodecBuilder.mapCodec(
 			instance -> instance.group(
 					ItemStack.CODEC.fieldOf("item").forGetter(ItemDerivedEntityLuminance::item),
@@ -48,12 +48,6 @@ public record ItemDerivedEntityLuminance(
 			).apply(instance, ItemDerivedEntityLuminance::new)
 	);
 
-	@Override
-	public Type type() {
-		return Type.ITEM;
-	}
-
-	@Override
 	public @Range(from = 0, to = 15) int getLuminance(ItemLightSourceManager itemLightSourceManager, Entity entity) {
 		boolean wet = this.always.map(value -> switch (value) {
 			case DRY -> false;

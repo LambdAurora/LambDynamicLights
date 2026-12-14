@@ -15,11 +15,13 @@ import dev.lambdaurora.lambdynlights.LambDynLights;
 import dev.lambdaurora.lambdynlights.LambDynLightsConstants;
 import dev.lambdaurora.lambdynlights.api.item.ItemLightSource;
 import dev.lambdaurora.lambdynlights.api.item.ItemLightSourceManager;
+import dev.lambdaurora.lambdynlights.api.luminance.LuminanceProvider;
 import dev.lambdaurora.lambdynlights.resource.LightSourceLoader;
 import dev.lambdaurora.lambdynlights.resource.LoadedLightSourceResource;
 import dev.yumi.commons.event.Event;
 import dev.yumi.mc.core.api.YumiEvents;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
@@ -34,13 +36,11 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Represents an item light sources manager.
- *
- * @author LambdAurora
- * @version 4.6.0
- * @since 1.3.0
- */
+/// Represents an item light sources manager.
+///
+/// @author LambdAurora
+/// @version 5.0.0
+/// @since 1.3.0
 public final class ItemLightSources extends LightSourceLoader<ItemLightSource> implements ItemLightSourceManager {
 	private static final Logger LOGGER = LoggerFactory.getLogger("LambDynamicLights|ItemLightSources");
 
@@ -113,6 +113,33 @@ public final class ItemLightSources extends LightSourceLoader<ItemLightSource> i
 	public int getLuminance(ItemStack stack, boolean submergedInWater) {
 		boolean shouldCareAboutWater = submergedInWater && LambDynLights.get().config.getWaterSensitiveCheck().get();
 
+		var context = new LuminanceProvider.Context<ItemStack>() {
+			@Override
+			public ItemStack source() {
+				return stack;
+			}
+
+			@Override
+			public DataComponentGetter dataComponentView() {
+				return stack;
+			}
+
+			@Override
+			public boolean isUnderWater() {
+				return shouldCareAboutWater;
+			}
+
+			@Override
+			public boolean isWet() {
+				return this.isUnderWater();
+			}
+
+			@Override
+			public int getItemLuminance(ItemStack stack) {
+				return 0;
+			}
+		};
+
 		int luminance = 0;
 		boolean matchedAny = false;
 
@@ -120,9 +147,7 @@ public final class ItemLightSources extends LightSourceLoader<ItemLightSource> i
 			if (data.predicate().test(stack)) {
 				matchedAny = true;
 
-				if (shouldCareAboutWater && data.waterSensitive()) continue;
-
-				luminance = Math.max(luminance, data.getLuminance(stack));
+				luminance = Math.max(luminance, data.getLuminance(context));
 			}
 		}
 

@@ -11,10 +11,11 @@ package dev.lambdaurora.lambdynlights.api.entity;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.lambdaurora.lambdynlights.api.entity.luminance.EntityLuminance;
-import dev.lambdaurora.lambdynlights.api.item.ItemLightSourceManager;
+import dev.lambdaurora.lambdynlights.api.entity.luminance.EntityLuminanceProviders;
+import dev.lambdaurora.lambdynlights.api.luminance.LuminanceProvider;
 import dev.lambdaurora.lambdynlights.api.predicate.LightSourceLocationPredicate;
-import net.minecraft.advancements.predicates.*;
+import net.minecraft.advancements.predicates.MobEffectsPredicate;
+import net.minecraft.advancements.predicates.SlotsPredicate;
 import net.minecraft.advancements.predicates.entity.EntityEquipmentPredicate;
 import net.minecraft.advancements.predicates.entity.EntityFlagsPredicate;
 import net.minecraft.advancements.predicates.entity.EntityTypePredicate;
@@ -28,37 +29,31 @@ import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Range;
 import org.jspecify.annotations.Nullable;
 
-import java.util.List;
 import java.util.Optional;
 
-/**
- * Represents an entity light source.
- *
- * @param predicate the predicate to select which entities emit the given luminance
- * @param luminances the luminance sources
- * @author LambdAurora
- * @version 4.10.0
- * @since 4.0.0
- */
-public record EntityLightSource(EntityPredicate predicate, List<EntityLuminance> luminances) {
+/// Represents an entity light source.
+///
+/// @param predicate the predicate to select which entities emit the given luminance
+/// @param luminance the luminance sources
+/// @author LambdAurora
+/// @version 5.0.0
+/// @since 4.0.0
+public record EntityLightSource(EntityPredicate predicate, LuminanceProvider<Entity> luminance) {
 	public static final Codec<EntityLightSource> CODEC = RecordCodecBuilder.create(
 			instance -> instance.group(
 							EntityPredicate.CODEC.fieldOf("match").forGetter(EntityLightSource::predicate),
-							EntityLuminance.LIST_CODEC.fieldOf("luminance").forGetter(EntityLightSource::luminances)
+							EntityLuminanceProviders.CODEC.fieldOf("luminance").forGetter(EntityLightSource::luminance)
 					)
 					.apply(instance, EntityLightSource::new)
 	);
 
-	/**
-	 * Gets the luminance of the entity.
-	 *
-	 * @param itemLightSourceManager the item light source manager
-	 * @param entity the entity
-	 * @return the luminance value between {@code 0} and {@code 15}
-	 */
-	public @Range(from = 0, to = 15) int getLuminance(ItemLightSourceManager itemLightSourceManager, Entity entity) {
-		if (this.predicate.test(entity)) {
-			return EntityLuminance.getLuminance(itemLightSourceManager, entity, this.luminances);
+	/// Gets the luminance of the entity.
+	///
+	/// @param context the luminance context
+	/// @return the luminance value between `0` and `15`
+	public @Range(from = 0, to = 15) int getLuminance(LuminanceProvider.Context<Entity> context) {
+		if (this.predicate.test(context.source())) {
+			return this.luminance.getLuminance(context);
 		}
 
 		return 0;

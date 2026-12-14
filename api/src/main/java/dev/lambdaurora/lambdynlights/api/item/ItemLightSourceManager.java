@@ -9,6 +9,7 @@
 
 package dev.lambdaurora.lambdynlights.api.item;
 
+import dev.lambdaurora.lambdynlights.api.luminance.LuminanceProvider;
 import dev.yumi.commons.event.Event;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.core.HolderLookup;
@@ -24,7 +25,7 @@ import org.jetbrains.annotations.Range;
  * which provides the ability to register light sources for items, and to query their luminance.
  *
  * @author LambdAurora
- * @version 4.6.0
+ * @version 5.0.0
  * @see ItemLightSource
  * @since 3.0.0
  */
@@ -106,7 +107,7 @@ public interface ItemLightSourceManager {
 		 * @param item the item to light up
 		 * @param luminance the luminance of the item
 		 * @see #register(ItemLightSource)
-		 * @see #register(ItemLike, ItemLuminance)
+		 * @see #register(ItemLike, LuminanceProvider)
 		 */
 		default void register(ItemLike item, @Range(from = 0, to = 15) int luminance) {
 			this.register(new ItemLightSource(
@@ -125,7 +126,7 @@ public interface ItemLightSourceManager {
 		 * @see #register(ItemLightSource)
 		 * @see #register(ItemLike, int)
 		 */
-		default void register(ItemLike item, ItemLuminance luminance) {
+		default void register(ItemLike item, LuminanceProvider<ItemStack> luminance) {
 			this.register(new ItemLightSource(
 					ItemPredicate.Builder.item()
 							.of(this.registryLookup().lookupOrThrow(Registries.ITEM), item)

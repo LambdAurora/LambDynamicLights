@@ -10,13 +10,14 @@
 package dev.lambdaurora.lambdynlights.api.data;
 
 import dev.lambdaurora.lambdynlights.api.item.ItemLightSource;
-import dev.lambdaurora.lambdynlights.api.item.ItemLuminance;
+import dev.lambdaurora.lambdynlights.api.luminance.LuminanceProvider;
 import net.minecraft.advancements.predicates.ItemPredicate;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
 import java.util.concurrent.CompletableFuture;
@@ -25,7 +26,7 @@ import java.util.concurrent.CompletableFuture;
  * Provides the means to generate item light source JSON files via data-generation.
  *
  * @author LambdAurora, Thomas Glasser
- * @version 4.1.0
+ * @version 5.0.0
  * @since 4.1.0
  */
 public abstract class ItemLightSourceDataProvider
@@ -55,14 +56,13 @@ public abstract class ItemLightSourceDataProvider
 		 * @param key the identifier of the JSON file
 		 * @param predicate the predicate to select which items emit the given luminance
 		 * @param luminance the luminance to emit
-		 * @param waterSensitive {@code true} if this light source is sensitive to water, or {@code false} otherwise
-		 * @see #add(String, ItemPredicate, ItemLuminance, boolean)
+		 * @see #add(String, ItemPredicate, LuminanceProvider)
 		 */
 		public void add(
 				Identifier key,
-				ItemPredicate predicate, ItemLuminance luminance, boolean waterSensitive
+				ItemPredicate predicate, LuminanceProvider<ItemStack> luminance
 		) {
-			this.add(key, new ItemLightSource(predicate, luminance, waterSensitive));
+			this.add(key, new ItemLightSource(predicate, luminance));
 		}
 
 		/**
@@ -71,14 +71,13 @@ public abstract class ItemLightSourceDataProvider
 		 * @param key the name of the JSON file within the default namespace
 		 * @param predicate the predicate to select which items emit the given luminance
 		 * @param luminance the luminance to emit
-		 * @param waterSensitive {@code true} if this light source is sensitive to water, or {@code false} otherwise
-		 * @see #add(Identifier, ItemPredicate, ItemLuminance, boolean)
+		 * @see #add(Identifier, ItemPredicate, LuminanceProvider)
 		 */
 		public void add(
 				String key,
-				ItemPredicate predicate, ItemLuminance luminance, boolean waterSensitive
+				ItemPredicate predicate, LuminanceProvider<ItemStack> luminance
 		) {
-			this.add(this.idOf(key), predicate, luminance, waterSensitive);
+			this.add(this.idOf(key), predicate, luminance);
 		}
 
 		/**
@@ -86,16 +85,15 @@ public abstract class ItemLightSourceDataProvider
 		 *
 		 * @param key the name of the JSON file
 		 * @param luminance the luminance to emit
-		 * @param waterSensitive {@code true} if this light source is sensitive to water, or {@code false} otherwise
 		 * @param items the items which emit the given luminance
-		 * @see #add(String, ItemLuminance, boolean, ItemLike...)
-		 * @see #add(ItemLike, ItemLuminance, boolean)
+		 * @see #add(String, LuminanceProvider, ItemLike...)
+		 * @see #add(ItemLike, LuminanceProvider)
 		 */
 		public void add(
 				Identifier key,
-				ItemLuminance luminance, boolean waterSensitive, ItemLike... items
+				LuminanceProvider<ItemStack> luminance, ItemLike... items
 		) {
-			this.add(key, ItemPredicate.Builder.item().of(this.itemLookup(), items).build(), luminance, waterSensitive);
+			this.add(key, ItemPredicate.Builder.item().of(this.itemLookup(), items).build(), luminance);
 		}
 
 		/**
@@ -103,16 +101,15 @@ public abstract class ItemLightSourceDataProvider
 		 *
 		 * @param key the name of the JSON file within the default namespace
 		 * @param luminance the luminance to emit
-		 * @param waterSensitive {@code true} if this light source is sensitive to water, or {@code false} otherwise
 		 * @param items the items which emit the given luminance
-		 * @see #add(Identifier, ItemLuminance, boolean, ItemLike...)
-		 * @see #add(ItemLike, ItemLuminance, boolean)
+		 * @see #add(Identifier, LuminanceProvider, ItemLike...)
+		 * @see #add(ItemLike, LuminanceProvider)
 		 */
 		public void add(
 				String key,
-				ItemLuminance luminance, boolean waterSensitive, ItemLike... items
+				LuminanceProvider<ItemStack> luminance, ItemLike... items
 		) {
-			this.add(this.idOf(key), luminance, waterSensitive, items);
+			this.add(this.idOf(key), luminance, items);
 		}
 
 		/**
@@ -122,14 +119,13 @@ public abstract class ItemLightSourceDataProvider
 		 *
 		 * @param item the item which emits the given luminance
 		 * @param luminance the luminance to emit
-		 * @param waterSensitive {@code true} if this light source is sensitive to water, or {@code false} otherwise
-		 * @see #add(Identifier, ItemLuminance, boolean, ItemLike...)
-		 * @see #add(String, ItemLuminance, boolean, ItemLike...)
+		 * @see #add(Identifier, LuminanceProvider, ItemLike...)
+		 * @see #add(String, LuminanceProvider, ItemLike...)
 		 */
 		@SuppressWarnings("deprecation")
-		public void add(ItemLike item, ItemLuminance luminance, boolean waterSensitive) {
+		public void add(ItemLike item, LuminanceProvider<ItemStack> luminance) {
 			var itemId = item.asItem().builtInRegistryHolder().key().identifier();
-			this.add(this.deriveId(itemId), luminance, waterSensitive, item);
+			this.add(this.deriveId(itemId), luminance, item);
 		}
 
 		/**
@@ -138,15 +134,14 @@ public abstract class ItemLightSourceDataProvider
 		 * @param key the name of the JSON file within the default namespace
 		 * @param tag the tag that selects the items which emit the given luminance
 		 * @param luminance the luminance to emit
-		 * @param waterSensitive {@code true} if this light source is sensitive to water, or {@code false} otherwise
-		 * @see #add(String, TagKey, ItemLuminance, boolean)
-		 * @see #add(TagKey, ItemLuminance, boolean)
+		 * @see #add(String, TagKey, LuminanceProvider)
+		 * @see #add(TagKey, LuminanceProvider)
 		 */
 		public void add(
 				Identifier key,
-				TagKey<Item> tag, ItemLuminance luminance, boolean waterSensitive
+				TagKey<Item> tag, LuminanceProvider<ItemStack> luminance
 		) {
-			this.add(key, ItemPredicate.Builder.item().of(this.itemLookup(), tag).build(), luminance, waterSensitive);
+			this.add(key, ItemPredicate.Builder.item().of(this.itemLookup(), tag).build(), luminance);
 		}
 
 		/**
@@ -155,15 +150,14 @@ public abstract class ItemLightSourceDataProvider
 		 * @param key the name of the JSON file within the default namespace
 		 * @param tag the tag that selects the items which emit the given luminance
 		 * @param luminance the luminance to emit
-		 * @param waterSensitive {@code true} if this light source is sensitive to water, or {@code false} otherwise
-		 * @see #add(Identifier, TagKey, ItemLuminance, boolean)
-		 * @see #add(TagKey, ItemLuminance, boolean)
+		 * @see #add(Identifier, TagKey, LuminanceProvider)
+		 * @see #add(TagKey, LuminanceProvider)
 		 */
 		public void add(
 				String key,
-				TagKey<Item> tag, ItemLuminance luminance, boolean waterSensitive
+				TagKey<Item> tag, LuminanceProvider<ItemStack> luminance
 		) {
-			this.add(this.idOf(key), tag, luminance, waterSensitive);
+			this.add(this.idOf(key), tag, luminance);
 		}
 
 		/**
@@ -173,12 +167,11 @@ public abstract class ItemLightSourceDataProvider
 		 *
 		 * @param tag the tag that selects the items which emit the given luminance
 		 * @param luminance the luminance to emit
-		 * @param waterSensitive {@code true} if this light source is sensitive to water, or {@code false} otherwise
-		 * @see #add(Identifier, TagKey, ItemLuminance, boolean)
-		 * @see #add(String, TagKey, ItemLuminance, boolean)
+		 * @see #add(Identifier, TagKey, LuminanceProvider)
+		 * @see #add(String, TagKey, LuminanceProvider)
 		 */
-		public void add(TagKey<Item> tag, ItemLuminance luminance, boolean waterSensitive) {
-			this.add(this.deriveId(tag.location()), tag, luminance, waterSensitive);
+		public void add(TagKey<Item> tag, LuminanceProvider<ItemStack> luminance) {
+			this.add(this.deriveId(tag.location()), tag, luminance);
 		}
 	}
 }

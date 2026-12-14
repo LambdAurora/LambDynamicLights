@@ -9,31 +9,31 @@
 
 package dev.lambdaurora.lambdynlights.api.entity.luminance;
 
-import dev.lambdaurora.lambdynlights.api.item.ItemLightSourceManager;
+import com.mojang.serialization.MapCodec;
+import dev.lambdaurora.lambdynlights.api.luminance.LuminanceProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.monster.Enderman;
 import org.jetbrains.annotations.Range;
 
-/**
- * Provides the luminance value of an enderman.
- *
- * @author LambdAurora
- * @version 4.13.0
- * @since 4.0.0
- */
-public final class EndermanLuminance implements EntityLuminance {
+/// Provides the luminance value of an enderman.
+///
+/// @author LambdAurora
+/// @version 5.0.0
+/// @since 4.0.0
+public final class EndermanLuminance implements LuminanceProvider<Entity> {
 	public static final EndermanLuminance INSTANCE = new EndermanLuminance();
+	public static final MapCodec<EndermanLuminance> CODEC = MapCodec.unit(INSTANCE);
 
 	private EndermanLuminance() {}
 
 	@Override
-	public Type type() {
-		return Type.ENDERMAN;
+	public MapCodec<EndermanLuminance> type() {
+		return CODEC;
 	}
 
 	@Override
-	public @Range(from = 0, to = 15) int getLuminance(ItemLightSourceManager itemLightSourceManager, Entity entity) {
-		if (entity instanceof Enderman enderman && enderman.getCarriedBlock() != null) {
+	public @Range(from = 0, to = 15) int getLuminance(Context<Entity> context) {
+		if (context.source() instanceof Enderman enderman && enderman.getCarriedBlock() != null) {
 			return enderman.getCarriedBlock().getLightEmission();
 		}
 

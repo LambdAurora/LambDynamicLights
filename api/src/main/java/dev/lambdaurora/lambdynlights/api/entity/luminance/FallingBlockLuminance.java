@@ -9,31 +9,31 @@
 
 package dev.lambdaurora.lambdynlights.api.entity.luminance;
 
-import dev.lambdaurora.lambdynlights.api.item.ItemLightSourceManager;
+import com.mojang.serialization.MapCodec;
+import dev.lambdaurora.lambdynlights.api.luminance.LuminanceProvider;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.FallingBlockEntity;
 import org.jetbrains.annotations.Range;
 
-/**
- * Provides the luminance value derived from a falling block's luminance.
- *
- * @author LambdAurora
- * @version 4.0.0
- * @since 4.0.0
- */
-public final class FallingBlockLuminance implements EntityLuminance {
+/// Provides the luminance value derived from a falling block's luminance.
+///
+/// @author LambdAurora
+/// @version 5.0.0
+/// @since 4.0.0
+public final class FallingBlockLuminance implements LuminanceProvider<Entity> {
 	public static final FallingBlockLuminance INSTANCE = new FallingBlockLuminance();
+	public static final MapCodec<FallingBlockLuminance> CODEC = MapCodec.unit(INSTANCE);
 
 	private FallingBlockLuminance() {}
 
 	@Override
-	public Type type() {
-		return Type.FALLING_BLOCK;
+	public MapCodec<FallingBlockLuminance> type() {
+		return CODEC;
 	}
 
 	@Override
-	public @Range(from = 0, to = 15) int getLuminance(ItemLightSourceManager itemLightSourceManager, Entity entity) {
-		if (entity instanceof FallingBlockEntity fallingBlock) {
+	public @Range(from = 0, to = 15) int getLuminance(Context<Entity> context) {
+		if (context.source() instanceof FallingBlockEntity fallingBlock) {
 			return fallingBlock.getBlockState().getLightEmission();
 		}
 

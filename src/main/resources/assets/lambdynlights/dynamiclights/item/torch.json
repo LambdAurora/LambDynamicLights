@@ -8,7 +8,9 @@
 		]
 	},
 	"luminance": {
-		"type": "block_self"
-	},
-	"water_sensitive": true
+		"type": "lambdynlights:water_sensitive",
+		"out_of_water": {
+			"type": "lambdynlights:block_self"
+		}
+	}
 }

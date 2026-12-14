@@ -2,6 +2,8 @@
 	"match": {
 		"items": "minecraft:fire_charge"
 	},
-	"luminance": 10,
-	"water_sensitive": true
+	"luminance": {
+		"type": "lambdynlights:water_sensitive",
+		"out_of_water": 10
+	}
 }
