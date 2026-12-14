@@ -34,7 +34,7 @@ public final class ThrowableItemLuminance implements LuminanceProvider<Entity> {
 	@Override
 	public @Range(from = 0, to = 15) int getLuminance(Context<Entity> context) {
 		if (context.source() instanceof ThrowableItemProjectile tip) {
-			return context.getItemLuminance(tip.getItem());
+			return context.itemLightSourceManager().getLuminance(context.forItem(tip.getItem()));
 		}
 
 		return 0;

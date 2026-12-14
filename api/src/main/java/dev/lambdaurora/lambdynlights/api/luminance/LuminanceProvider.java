@@ -12,11 +12,14 @@ package dev.lambdaurora.lambdynlights.api.luminance;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
+import dev.lambdaurora.lambdynlights.api.item.ItemLightSourceManager;
+import dev.lambdaurora.lambdynlights.api.item.ItemLuminanceContext;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Contract;
 
 import java.util.Map;
 import java.util.Optional;
@@ -37,6 +40,7 @@ public interface LuminanceProvider<T> {
 	/// @param <T> the target type
 	interface Context<T> {
 		/// {@return the source of the luminance}
+		@Contract(pure = true)
 		T source();
 
 		/// {@return the data component view}
@@ -48,9 +52,42 @@ public interface LuminanceProvider<T> {
 		/// {@return `true` if the source of the luminance is wet, or `false` otherwise}
 		boolean isWet();
 
-		/// {@return the luminance of the given item}
-		/// @param stack the item
-		int getItemLuminance(ItemStack stack);
+		/// {@return the item light source manager}
+		@Contract(pure = true)
+		ItemLightSourceManager itemLightSourceManager();
+
+		default Context<T> withWaterState(boolean underWater, boolean wet) {
+			return new Context<>() {
+				@Override
+				public T source() {
+					return Context.this.source();
+				}
+
+				@Override
+				public DataComponentGetter dataComponentView() {
+					return Context.this.dataComponentView();
+				}
+
+				@Override
+				public boolean isUnderWater() {
+					return underWater;
+				}
+
+				@Override
+				public boolean isWet() {
+					return wet;
+				}
+
+				@Override
+				public ItemLightSourceManager itemLightSourceManager() {
+					return Context.this.itemLightSourceManager();
+				}
+			};
+		}
+
+		default Context<ItemStack> forItem(ItemStack stack) {
+			return new ItemLuminanceContext(stack, this.isUnderWater(), this.isWet(), this.itemLightSourceManager());
+		}
 	}
 
 	final class Registry<T> {
@@ -69,6 +106,7 @@ public interface LuminanceProvider<T> {
 		public Registry() {
 			this.register("value", ValueLuminanceProvider.codec());
 			this.register("block", BlockLuminanceProvider.codec());
+			this.register("item", ItemLuminanceProvider.codec());
 		}
 
 		/// {@return the codec of a luminance provider type}

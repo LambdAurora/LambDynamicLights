@@ -27,11 +27,11 @@ import java.util.function.Function;
 public final class ItemLuminanceProviders {
 	public static final LuminanceProvider.Registry<ItemStack> REGISTRY = new LuminanceProvider.Registry<>();
 
-	/// Represents the Codec of an item luminance provider.
 	static final Codec<LuminanceProvider<ItemStack>> UNIT_CODEC = Codec.withAlternative(
 			REGISTRY.codec().dispatch(LuminanceProvider::type, Function.identity()),
 			ValueLuminanceProvider.<ItemStack>directCodec()
 	);
+	/// Represents the Codec of an item luminance provider.
 	public static final Codec<LuminanceProvider<ItemStack>> CODEC = Codec.withAlternative(
 			UNIT_CODEC,
 			UNIT_CODEC.listOf().xmap(ItemListLuminanceProvider::new, List::of)
@@ -41,6 +41,7 @@ public final class ItemLuminanceProviders {
 		register("values", ItemListLuminanceProvider.CODEC);
 		register("water_sensitive", WaterSensitiveItemLuminanceProvider.CODEC);
 		register("wet_sensitive", WetSensitiveItemLuminanceProvider.CODEC);
+		register("set_water_state", SetWaterStateItemLuminanceProvider.CODEC);
 
 		register("block_self", BlockSelfItemLuminanceProvider.CODEC);
 	}

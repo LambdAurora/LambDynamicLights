@@ -29,7 +29,6 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Unmodifiable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -141,8 +140,8 @@ public final class EntityLightSources extends LightSourceLoader<EntityLightSourc
 			}
 
 			@Override
-			public int getItemLuminance(ItemStack stack) {
-				return itemLightSourceManager.getLuminance(stack, this.isUnderWater());
+			public ItemLightSourceManager itemLightSourceManager() {
+				return itemLightSourceManager;
 			}
 		};
 

@@ -34,7 +34,7 @@ public final class ArrowItemDerivedLuminance implements LuminanceProvider<Entity
 	@Override
 	public @Range(from = 0, to = 15) int getLuminance(Context<Entity> context) {
 		if (context.source() instanceof AbstractArrow arrow) {
-			return context.getItemLuminance(arrow.getPickupItemStackOrigin());
+			return context.itemLightSourceManager().getLuminance(context.forItem(arrow.getPickupItemStackOrigin()));
 		}
 
 		return 0;

@@ -80,7 +80,7 @@ public record DisplayEntityLuminance(LuminanceProvider<Entity> luminance) implem
 		@Override
 		public @Range(from = 0, to = 15) int getLuminance(Context<Entity> context) {
 			if (context instanceof Display.ItemDisplay display)
-				return context.getItemLuminance(display.getItemStack());
+				return context.itemLightSourceManager().getLuminance(context.forItem(display.getItemStack()));
 			return 0;
 		}
 	}

@@ -16,6 +16,7 @@ import dev.lambdaurora.lambdynlights.api.behavior.DynamicLightBehavior;
 import dev.lambdaurora.lambdynlights.api.behavior.DynamicLightBehaviorManager;
 import dev.lambdaurora.lambdynlights.api.entity.EntityLightSourceManager;
 import dev.lambdaurora.lambdynlights.api.item.ItemLightSourceManager;
+import dev.lambdaurora.lambdynlights.api.luminance.LuminanceProvider;
 import dev.lambdaurora.lambdynlights.compat.CompatLayer;
 import dev.lambdaurora.lambdynlights.debug.LambDynLightsDebugEntries;
 import dev.lambdaurora.lambdynlights.engine.DynamicLightBehaviorSources;
@@ -49,6 +50,7 @@ import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.SonicBoomParticle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.LightCoordsUtil;
@@ -76,7 +78,7 @@ import java.util.function.Predicate;
  * Represents the LambDynamicLights mod.
  *
  * @author LambdAurora
- * @version 4.14.0
+ * @version 5.0.0
  * @since 1.0.0
  */
 @ApiStatus.Internal
@@ -619,19 +621,47 @@ public class LambDynLights implements ClientModInitializer, ClientModBootstrapIn
 
 	public static int getLivingEntityLuminanceFromItems(LivingEntity entity) {
 		boolean submergedInFluid = isEyeSubmergedInFluid(entity);
+
+		var entityContext = new LuminanceProvider.Context<LivingEntity>() {
+			@Override
+			public LivingEntity source() {
+				return entity;
+			}
+
+			@Override
+			public DataComponentGetter dataComponentView() {
+				return entity;
+			}
+
+			@Override
+			public boolean isUnderWater() {
+				return submergedInFluid;
+			}
+
+			@Override
+			public boolean isWet() {
+				return entity.isInWaterOrRain();
+			}
+
+			@Override
+			public ItemLightSourceManager itemLightSourceManager() {
+				return INSTANCE.itemLightSources;
+			}
+		};
+
 		int luminance = 0;
 
 		for (var equipmentSlot : EquipmentSlot.VALUES) {
 			var equipped = entity.getItemBySlot(equipmentSlot);
 
 			if (!equipped.isEmpty()) {
-				luminance = Math.max(luminance, INSTANCE.itemLightSources.getLuminance(equipped, submergedInFluid));
+				luminance = Math.max(luminance, INSTANCE.itemLightSources.getLuminance(entityContext.forItem(equipped)));
 			}
 		}
 
 		if (luminance < 15) {
 			for (var compat : CompatLayer.LAYERS) {
-				luminance = Math.max(luminance, compat.getLivingEntityLuminanceFromItems(INSTANCE.itemLightSources, entity, submergedInFluid));
+				luminance = Math.max(luminance, compat.getLivingEntityLuminanceFromItems(entityContext));
 
 				if (luminance == 15) {
 					break;

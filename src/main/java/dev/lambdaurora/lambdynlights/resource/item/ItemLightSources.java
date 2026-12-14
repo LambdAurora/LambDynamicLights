@@ -21,13 +21,13 @@ import dev.lambdaurora.lambdynlights.resource.LoadedLightSourceResource;
 import dev.yumi.commons.event.Event;
 import dev.yumi.mc.core.api.YumiEvents;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.block.Block;
+import org.jetbrains.annotations.Range;
 import org.jetbrains.annotations.Unmodifiable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -110,41 +110,12 @@ public final class ItemLightSources extends LightSourceLoader<ItemLightSource> i
 	}
 
 	@Override
-	public int getLuminance(ItemStack stack, boolean submergedInWater) {
-		boolean shouldCareAboutWater = submergedInWater && LambDynLights.get().config.getWaterSensitiveCheck().get();
-
-		var context = new LuminanceProvider.Context<ItemStack>() {
-			@Override
-			public ItemStack source() {
-				return stack;
-			}
-
-			@Override
-			public DataComponentGetter dataComponentView() {
-				return stack;
-			}
-
-			@Override
-			public boolean isUnderWater() {
-				return shouldCareAboutWater;
-			}
-
-			@Override
-			public boolean isWet() {
-				return this.isUnderWater();
-			}
-
-			@Override
-			public int getItemLuminance(ItemStack stack) {
-				return 0;
-			}
-		};
-
+	public @Range(from = 0, to = 15) int getLuminance(LuminanceProvider.Context<ItemStack> context) {
 		int luminance = 0;
 		boolean matchedAny = false;
 
 		for (var data : this.lightSources) {
-			if (data.predicate().test(stack)) {
+			if (data.predicate().test(context.source())) {
 				matchedAny = true;
 
 				luminance = Math.max(luminance, data.getLuminance(context));
@@ -152,9 +123,9 @@ public final class ItemLightSources extends LightSourceLoader<ItemLightSource> i
 		}
 
 		if (!matchedAny) {
-			if (stack.getItem() instanceof BlockItem blockItem) {
+			if (context.source().getItem() instanceof BlockItem blockItem) {
 				var state = blockItem.getBlock().defaultBlockState();
-				var component = stack.getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY);
+				var component = context.source().getOrDefault(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY);
 
 				if (!component.isEmpty()) {
 					state = component.apply(state);
@@ -163,7 +134,7 @@ public final class ItemLightSources extends LightSourceLoader<ItemLightSource> i
 				luminance = state.getLightEmission();
 			} else {
 				// In case someone injects there.
-				luminance = Block.byItem(stack.getItem()).defaultBlockState().getLightEmission();
+				luminance = Block.byItem(context.source().getItem()).defaultBlockState().getLightEmission();
 			}
 		}
 

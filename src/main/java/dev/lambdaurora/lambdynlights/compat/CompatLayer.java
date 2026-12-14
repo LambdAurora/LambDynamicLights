@@ -10,7 +10,7 @@
 package dev.lambdaurora.lambdynlights.compat;
 
 import dev.lambdaurora.lambdynlights.LambDynLights;
-import dev.lambdaurora.lambdynlights.api.item.ItemLightSourceManager;
+import dev.lambdaurora.lambdynlights.api.luminance.LuminanceProvider;
 import dev.yumi.mc.core.api.YumiMods;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Range;
@@ -20,39 +20,29 @@ import org.slf4j.LoggerFactory;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Represents a compatibility layer with another mod.
- *
- * @author LambdAurora
- * @version 4.10.1
- * @since 3.1.4
- */
+/// Represents a compatibility layer with another mod.
+///
+/// @author LambdAurora
+/// @version 5.0.0
+/// @since 3.1.4
 public interface CompatLayer {
 	Logger LOGGER = LoggerFactory.getLogger("LambDynamicLights|CompatLayer");
 
-	/**
-	 * Loaded compatibility layers.
-	 */
+	/// Loaded compatibility layers.
 	List<CompatLayer> LAYERS = initLayers();
 
-	/**
-	 * Gets the luminance of a living entity from its equipped items.
-	 *
-	 * @param itemLightSources the item light source manager
-	 * @param entity the living entity for which to get the luminance from
-	 * @param submergedInWater {@code true} if the entity is submerged in water, or {@code false} otherwise
-	 * @return the luminance of a living entity from its equipped items
-	 */
+	/// Gets the luminance of a living entity from its equipped items.
+	///
+	/// @param context the luminance context
+	/// @return the luminance of a living entity from its equipped items
 	@Range(from = 0, to = 15)
-	int getLivingEntityLuminanceFromItems(ItemLightSourceManager itemLightSources, LivingEntity entity, boolean submergedInWater);
+	int getLivingEntityLuminanceFromItems(LuminanceProvider.Context<LivingEntity> context);
 
 	private static List<CompatLayer> initLayers() {
 		var layers = new ArrayList<CompatLayer>();
 
 		try {
-			if (YumiMods.get().getMod("accessories").isPresent()) {
-				layers.add(new AccessoriesCompat());
-			} else if (YumiMods.get().getMod("trinkets_updated").isPresent()) {
+			if (YumiMods.get().getMod("trinkets_updated").isPresent()) {
 				layers.add(new TrinketsCompat());
 			}
 		} catch (LinkageError e) {

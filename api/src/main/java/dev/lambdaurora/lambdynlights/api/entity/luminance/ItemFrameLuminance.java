@@ -34,7 +34,7 @@ public final class ItemFrameLuminance implements LuminanceProvider<Entity> {
 	@Override
 	public @Range(from = 0, to = 15) int getLuminance(Context<Entity> context) {
 		if (context.source() instanceof ItemFrame itemFrame) {
-			return context.getItemLuminance(itemFrame.getItem());
+			return context.itemLightSourceManager().getLuminance(context.forItem(itemFrame.getItem()));
 		}
 
 		return 0;

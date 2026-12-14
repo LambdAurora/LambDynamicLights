@@ -42,23 +42,12 @@ public interface ItemLightSourceManager {
 	 */
 	Event<Identifier, OnRegister> onRegisterEvent();
 
-	/**
-	 * {@return the luminance value of the item stack}
-	 *
-	 * @param stack the item stack
-	 */
-	default @Range(from = 0, to = 15) int getLuminance(ItemStack stack) {
-		return this.getLuminance(stack, false);
-	}
-
-	/**
-	 * {@return the luminance value of the item stack}
-	 *
-	 * @param stack the item stack
-	 * @param submergedInWater {@code true} if the stack is submerged in water, else {@code false}
-	 */
+	/// {@return the luminance value given the item context}
+	///
+	/// @param context the luminance item context
+	/// @since 5.0.0
 	@Range(from = 0, to = 15)
-	int getLuminance(ItemStack stack, boolean submergedInWater);
+	int getLuminance(LuminanceProvider.Context<ItemStack> context);
 
 	/**
 	 * Represents the registration event of item light sources.

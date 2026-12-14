@@ -34,7 +34,7 @@ public final class ItemEntityLuminance implements LuminanceProvider<Entity> {
 	@Override
 	public @Range(from = 0, to = 15) int getLuminance(Context<Entity> context) {
 		if (context.source() instanceof ItemEntity itemEntity) {
-			return context.getItemLuminance(itemEntity.getItem());
+			return context.itemLightSourceManager().getLuminance(context.forItem(itemEntity.getItem()));
 		}
 
 		return 0;

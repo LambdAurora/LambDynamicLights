@@ -27,11 +27,11 @@ import java.util.function.Function;
 public final class EntityLuminanceProviders {
 	public static final LuminanceProvider.Registry<Entity> REGISTRY = new LuminanceProvider.Registry<>();
 
-	/// Represents the Codec of an entity luminance provider.
 	static final Codec<LuminanceProvider<Entity>> UNIT_CODEC = Codec.withAlternative(
 			REGISTRY.codec().dispatch(LuminanceProvider::type, Function.identity()),
 			ValueLuminanceProvider.<Entity>directCodec()
 	);
+	/// Represents the Codec of an entity luminance provider.
 	public static final Codec<LuminanceProvider<Entity>> CODEC = Codec.withAlternative(
 			UNIT_CODEC,
 			UNIT_CODEC.listOf().xmap(EntityListLuminanceProvider::new, List::of)
@@ -41,13 +41,13 @@ public final class EntityLuminanceProviders {
 		register("values", EntityListLuminanceProvider.CODEC);
 		register("water_sensitive", WaterSensitiveEntityLuminance.CODEC);
 		register("wet_sensitive", WetSensitiveEntityLuminance.CODEC);
+		register("set_water_state", SetWaterStateEntityLuminanceProvider.CODEC);
 
 		register("arrow/derived_from_self_item", ArrowItemDerivedLuminance.CODEC);
 		register("cube_mob_squish", CubeMobSquishLuminance.CODEC);
 		register("enderman", EndermanLuminance.CODEC);
 		register("falling_block", FallingBlockLuminance.CODEC);
 		register("glow_squid", GlowSquidLuminance.CODEC);
-		//register("item", ItemDerivedEntityLuminance.CODEC);
 		register("item_entity", ItemEntityLuminance.CODEC);
 		register("item_frame", ItemFrameLuminance.CODEC);
 		register("minecart/display_block", MinecartDisplayBlockLuminance.CODEC);
