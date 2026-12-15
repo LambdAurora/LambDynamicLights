@@ -38,13 +38,11 @@ import java.nio.file.StandardCopyOption;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Represents the mod configuration.
- *
- * @author LambdAurora
- * @version 4.12.0
- * @since 1.0.0
- */
+/// Represents the mod configuration.
+///
+/// @author LambdAurora
+/// @version 5.0.0
+/// @since 1.0.0
 public class DynamicLightsConfig {
 	private static final Logger LOGGER = LoggerFactory.getLogger("LambDynamicLights|Config");
 	private static final DynamicLightsMode DEFAULT_DYNAMIC_LIGHTS_MODE = DynamicLightsMode.FANCY;
@@ -53,7 +51,6 @@ public class DynamicLightsConfig {
 	private static final int DEFAULT_SLOWER_TICKING_DISTANCE = 8;
 	private static final boolean DEFAULT_ENTITIES_LIGHT_SOURCE = true;
 	private static final boolean DEFAULT_SELF_LIGHT_SOURCE = true;
-	private static final boolean DEFAULT_WATER_SENSITIVE_CHECK = true;
 	private static final ExplosiveLightingMode DEFAULT_CREEPER_LIGHTING_MODE = ExplosiveLightingMode.SIMPLE;
 	private static final ExplosiveLightingMode DEFAULT_TNT_LIGHTING_MODE = ExplosiveLightingMode.OFF;
 	private static final int DEFAULT_DEBUG_CELL_DISPLAY_RADIUS = 0;
@@ -72,7 +69,6 @@ public class DynamicLightsConfig {
 	private final List<SettingEntry<?>> settingEntries;
 	private final BooleanSettingEntry entitiesLightSource;
 	private final BooleanSettingEntry selfLightSource;
-	private final BooleanSettingEntry waterSensitiveCheck;
 	private final BooleanSettingEntry beamLighting;
 	private final BooleanSettingEntry fireflyLighting;
 	private final BooleanSettingEntry guardianLaser;
@@ -135,7 +131,6 @@ public class DynamicLightsConfig {
 					.build()
 	);
 
-
 	public DynamicLightsConfig(LambDynLights mod) {
 		this.mod = mod;
 		this.config = CommentedConfig.inMemory();
@@ -154,9 +149,6 @@ public class DynamicLightsConfig {
 							source instanceof LocalPlayer player && player == Minecraft.getInstance().player
 					);
 				});
-		this.waterSensitiveCheck = new BooleanSettingEntry("light_sources.water_sensitive_check", DEFAULT_WATER_SENSITIVE_CHECK, this.config,
-				TooltipData.builder().text(Component.translatable("lambdynlights.tooltip.water_sensitive")).build()
-		);
 		this.beamLighting = new BooleanSettingEntry(
 				"light_sources.beam", true, this.config,
 				TooltipData.builder().text(Component.translatable("lambdynlights.option.light_sources.beam.tooltip")).build()
@@ -197,7 +189,6 @@ public class DynamicLightsConfig {
 				this.backgroundAdaptiveTicking,
 				this.entitiesLightSource,
 				this.selfLightSource,
-				this.waterSensitiveCheck,
 				this.beamLighting,
 				this.fireflyLighting,
 				this.guardianLaser,
@@ -209,9 +200,7 @@ public class DynamicLightsConfig {
 		);
 	}
 
-	/**
-	 * Loads the configuration.
-	 */
+	/// Loads the configuration.
 	public void load() {
 		try {
 			this.loadFromFile(true);
@@ -267,11 +256,9 @@ public class DynamicLightsConfig {
 		}
 	}
 
-	/**
-	 * Copies the default configuration file from this mod's JAR.
-	 *
-	 * @throws IOException if copying the file fails
-	 */
+	/// Copies the default configuration file from this mod's JAR.
+	///
+	/// @throws IOException if copying the file fails
 	private void copyDefaultFile() throws IOException {
 		Files.createDirectories(CONFIG_FILE_PATH.getParent());
 
@@ -288,18 +275,14 @@ public class DynamicLightsConfig {
 		LambDynLights.log(LOGGER, "Copied default configuration file.");
 	}
 
-	/**
-	 * Loads the setting.
-	 *
-	 * @param settingEntry the setting to load
-	 */
+	/// Loads the setting.
+	///
+	/// @param settingEntry the setting to load
 	public void load(SettingEntry<?> settingEntry) {
 		settingEntry.load(this.config);
 	}
 
-	/**
-	 * Queues the saving of the configuration.
-	 */
+	/// Queues the saving of the configuration.
 	public void save() {
 		this.maybeSerialize().ifPresent(data -> Util.ioPool().execute(() -> this.doSave(data)));
 	}
@@ -335,9 +318,7 @@ public class DynamicLightsConfig {
 		LambDynLights.log(LOGGER, "Configuration saved.");
 	}
 
-	/**
-	 * Resets the configuration.
-	 */
+	/// Resets the configuration.
 	public void reset() {
 		this.setDynamicLightsMode(DEFAULT_DYNAMIC_LIGHTS_MODE);
 		this.setChunkRebuildSchedulerMode(DEFAULT_CHUNK_REBUILD_SCHEDULER_MODE);
@@ -350,20 +331,16 @@ public class DynamicLightsConfig {
 		this.setDebugLightLevelRadius(DEFAULT_DEBUG_LIGHT_LEVEL_RADIUS);
 	}
 
-	/**
-	 * Returns the dynamic lights mode.
-	 *
-	 * @return the dynamic lights mode
-	 */
+	/// Returns the dynamic lighting mode.
+	///
+	/// @return the dynamic lighting mode
 	public DynamicLightsMode getDynamicLightsMode() {
 		return this.dynamicLightsMode;
 	}
 
-	/**
-	 * Sets the dynamic lighting mode.
-	 *
-	 * @param mode the dynamic lights mode
-	 */
+	/// Sets the dynamic lighting mode.
+	///
+	/// @param mode the dynamic lights mode
 	public void setDynamicLightsMode(DynamicLightsMode mode) {
 		if (this.dynamicLightsMode.isEnabled() != mode.isEnabled()) {
 			this.mod.shouldForceRefresh = true;
@@ -373,18 +350,14 @@ public class DynamicLightsConfig {
 		this.config.set("mode", mode.getName());
 	}
 
-	/**
-	 * {@return the chunk rebuild scheduler mode}
-	 */
+	/// {@return the chunk rebuild scheduler mode}
 	public ChunkRebuildSchedulerMode getChunkRebuildSchedulerMode() {
 		return this.chunkRebuildSchedulerMode;
 	}
 
-	/**
-	 * Sets the dynamic lighting mode.
-	 *
-	 * @param mode the dynamic lights mode
-	 */
+	/// Sets the dynamic lighting mode.
+	///
+	/// @param mode the dynamic lights mode
 	public void setChunkRebuildSchedulerMode(ChunkRebuildSchedulerMode mode) {
 		this.chunkRebuildSchedulerMode = mode;
 		this.config.set("chunk_rebuild_scheduler", mode.getName());
@@ -414,110 +387,77 @@ public class DynamicLightsConfig {
 		}
 	}
 
-	/**
-	 * {@return the background adaptive ticking setting holder}
-	 */
+	/// {@return the background adaptive ticking setting holder}
 	public BooleanSettingEntry getBackgroundAdaptiveTicking() {
 		return this.backgroundAdaptiveTicking;
 	}
 
-	/**
-	 * {@return the entities as light source setting holder}
-	 */
+	/// {@return the entities as light source setting holder}
 	public BooleanSettingEntry getEntitiesLightSource() {
 		return this.entitiesLightSource;
 	}
 
-	/**
-	 * {@return the first-person player as light source setting holder}
-	 */
+	/// {@return the first-person player as light source setting holder}
 	public BooleanSettingEntry getSelfLightSource() {
 		return this.selfLightSource;
 	}
 
-	/**
-	 * {@return the water sensitive check setting holder}
-	 */
-	public BooleanSettingEntry getWaterSensitiveCheck() {
-		return this.waterSensitiveCheck;
-	}
-
-	/**
-	 * Returns the Creeper dynamic lighting mode.
-	 *
-	 * @return the Creeper dynamic lighting mode
-	 */
+	/// Returns the Creeper dynamic lighting mode.
+	///
+	/// @return the Creeper dynamic lighting mode
 	public ExplosiveLightingMode getCreeperLightingMode() {
 		return this.creeperLightingMode;
 	}
 
-	/**
-	 * Sets the Creeper dynamic lighting mode.
-	 *
-	 * @param lightingMode the Creeper dynamic lighting mode
-	 */
+	/// Sets the Creeper dynamic lighting mode.
+	///
+	/// @param lightingMode the Creeper dynamic lighting mode
 	public void setCreeperLightingMode(ExplosiveLightingMode lightingMode) {
 		this.creeperLightingMode = lightingMode;
 		this.config.set("light_sources.creeper", lightingMode.getName());
 	}
 
-	/**
-	 * Returns the TNT dynamic lighting mode.
-	 *
-	 * @return the TNT dynamic lighting mode
-	 */
+	/// Returns the TNT dynamic lighting mode.
+	///
+	/// @return the TNT dynamic lighting mode
 	public ExplosiveLightingMode getTntLightingMode() {
 		return this.tntLightingMode;
 	}
 
-	/**
-	 * Sets the TNT dynamic lighting mode.
-	 *
-	 * @param lightingMode the TNT dynamic lighting mode
-	 */
+	/// Sets the TNT dynamic lighting mode.
+	///
+	/// @param lightingMode the TNT dynamic lighting mode
 	public void setTntLightingMode(ExplosiveLightingMode lightingMode) {
 		this.tntLightingMode = lightingMode;
 		this.config.set("light_sources.tnt", lightingMode.getName());
 	}
 
-	/**
-	 * {@return the beacon/gateway beam light source setting holder}
-	 */
+	/// {@return the beacon/gateway beam light source setting holder}
 	public BooleanSettingEntry getBeamLighting() {
 		return this.beamLighting;
 	}
 
-	/**
-	 * {@return the firefly light source setting holder}
-	 */
+	/// {@return the firefly light source setting holder}
 	public BooleanSettingEntry getFireflyLighting() {
 		return this.fireflyLighting;
 	}
 
-	/**
-	 * {@return the guardian laser light source setting holder}
-	 */
+	/// {@return the guardian laser light source setting holder}
 	public BooleanSettingEntry getGuardianLaser() {
 		return this.guardianLaser;
 	}
 
-	/**
-	 * {@return the sonic boom light source setting holder}
-	 */
+	/// {@return the sonic boom light source setting holder}
 	public BooleanSettingEntry getSonicBoomLighting() {
 		return this.sonicBoomLighting;
 	}
 
-	/**
-	 * {@return the glowing effect lighting setting holder}
-	 */
+	/// {@return the glowing effect lighting setting holder}
 	public BooleanSettingEntry getGlowingEffectLighting() {
 		return this.glowingEffectLighting;
 	}
 
-	/**
-	 * {@return the active dynamic lighting cells debug setting holder}
-	 */
+	/// {@return the active dynamic lighting cells debug setting holder}
 	public BooleanSettingEntry getDebugActiveDynamicLightingCells() {
 		return this.debugActiveDynamicLightingCells;
 	}
@@ -531,9 +471,7 @@ public class DynamicLightsConfig {
 		this.config.set("debug.cell_display_radius", debugCellDisplayRadius);
 	}
 
-	/**
-	 * {@return the dynamic lighting chunk rebuilds display debug setting holder}
-	 */
+	/// {@return the dynamic lighting chunk rebuilds display debug setting holder}
 	public BooleanSettingEntry getDebugDisplayDynamicLightingChunkRebuilds() {
 		return this.debugDisplayDynamicLightingChunkRebuild;
 	}

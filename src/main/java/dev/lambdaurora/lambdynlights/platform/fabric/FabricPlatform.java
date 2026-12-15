@@ -20,19 +20,20 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.fabric.api.resource.v1.pack.PackActivationType;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.PackType;
 
 import java.util.function.Consumer;
 
-/**
- * Provides the Fabric-specific platform operations.
- *
- * @author LambdAurora
- * @version 4.5.1
- * @since 4.5.0
- */
+/// Provides the Fabric-specific platform operations.
+///
+/// @author LambdAurora
+/// @version 5.0.0
+/// @since 4.5.0
 public final class FabricPlatform implements Platform {
 	@Override
 	public void registerReloader(LightSourceLoader<?> reloader) {
@@ -41,6 +42,16 @@ public final class FabricPlatform implements Platform {
 		for (var dependency : reloader.dependencies()) {
 			resourceLoader.addListenerOrdering(dependency, reloader.id());
 		}
+	}
+
+	@Override
+	public void registerBuiltinPack(Identifier id, Component displayName) {
+		ResourceLoader.registerBuiltinPack(
+				id,
+				FabricLoader.getInstance().getModContainer(LambDynLightsConstants.NAMESPACE).orElseThrow(),
+				displayName,
+				PackActivationType.NORMAL
+		);
 	}
 
 	@Override

@@ -43,13 +43,11 @@ import java.util.Objects;
 import java.util.function.Consumer;
 import java.util.stream.Collectors;
 
-/**
- * Represents the settings screen of LambDynamicLights.
- *
- * @author LambdAurora
- * @version 4.13.0
- * @since 1.0.0
- */
+/// Represents the settings screen of LambDynamicLights.
+///
+/// @author LambdAurora
+/// @version 5.0.0
+/// @since 1.0.0
 public class SettingsScreen extends SpruceScreen {
 	public static final Component MOD_NAME = Component.translatable("lambdynlights");
 	public static final Component TITLE = Component.translatable("lambdynlights.menu.title", MOD_NAME);
@@ -60,7 +58,6 @@ public class SettingsScreen extends SpruceScreen {
 	private final @Nullable Screen parent;
 	private final SpruceOption entitiesOption;
 	private final SpruceOption selfOption;
-	private final SpruceOption waterSensitiveOption;
 	private final SpruceOption creeperLightingOption;
 	private final SpruceOption tntLightingOption;
 	private final SpruceOption debugCellDisplayRadiusOption;
@@ -96,7 +93,6 @@ public class SettingsScreen extends SpruceScreen {
 
 		this.entitiesOption = this.config.getEntitiesLightSource().getOption();
 		this.selfOption = this.config.getSelfLightSource().getOption();
-		this.waterSensitiveOption = this.config.getWaterSensitiveCheck().getOption();
 		this.creeperLightingOption = SpruceOption.cyclingBuilder("entity.minecraft.creeper",
 						amount -> this.config.setCreeperLightingMode(this.config.getCreeperLightingMode().next()),
 						option -> option.getDisplayText(this.config.getCreeperLightingMode().getTranslatedText())
@@ -234,7 +230,6 @@ public class SettingsScreen extends SpruceScreen {
 		var list = new SpruceOptionListWidget(Position.origin(), context.width(), context.height());
 		list.addSingleOptionEntry(this.config.dynamicLightsModeOption);
 		list.addOptionEntry(this.entitiesOption, this.selfOption);
-		list.addSingleOptionEntry(this.waterSensitiveOption);
 		context.addInnerWidget(list);
 	}
 

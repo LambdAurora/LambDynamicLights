@@ -74,13 +74,11 @@ import java.util.Set;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 import java.util.function.Predicate;
 
-/**
- * Represents the LambDynamicLights mod.
- *
- * @author LambdAurora
- * @version 5.0.0
- * @since 1.0.0
- */
+/// Represents the LambDynamicLights mod.
+///
+/// @author LambdAurora
+/// @version 5.0.0
+/// @since 1.0.0
 @ApiStatus.Internal
 public class LambDynLights implements ClientModInitializer, ClientModBootstrapInitializer, DynamicLightsContext {
 	private static final Logger LOGGER = LoggerFactory.getLogger("LambDynamicLights");
@@ -159,6 +157,8 @@ public class LambDynLights implements ClientModInitializer, ClientModBootstrapIn
 		this.lightSourceApplicationPredicate.set(platform.getLightSourceLoaderApplicationPredicate());
 		platform.registerReloader(this.itemLightSources);
 		platform.registerReloader(this.entityLightSources);
+
+		platform.registerBuiltinPack(id("water_insensitive"), Component.translatable(LambDynLightsConstants.NAMESPACE + ".pack.water_insensitive.title"));
 
 		platform.getTagLoadedEvent().register(this::onTagsLoaded);
 
@@ -611,10 +611,6 @@ public class LambDynLights implements ClientModInitializer, ClientModBootstrapIn
 	}
 
 	private static boolean isEyeSubmergedInFluid(LivingEntity entity) {
-		if (!LambDynLights.get().config.getWaterSensitiveCheck().get()) {
-			return false;
-		}
-
 		var eyePos = BlockPos.containing(entity.getX(), entity.getEyeY(), entity.getZ());
 		return !entity.level().getFluidState(eyePos).isEmpty();
 	}

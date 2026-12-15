@@ -50,8 +50,9 @@
 	"lambdynlights.option.light_sources.self": "Première personne",
 	"lambdynlights.option.light_sources.sonic_boom": "Hurlement sonique de Warden",
 	"lambdynlights.option.light_sources.sonic_boom.tooltip": "Active la lumière dynamique venant des particules de hurlement sonique de Warden.",
-	"lambdynlights.option.light_sources.water_sensitive_check": "Contrôle de la sensibilité à l'eau",
 	"lambdynlights.option.mode": "Lumières dynamiques",
+	"lambdynlights.pack.water_insensitive.description": "Désactive la sensibilité à l'eau de l'éclairage dynamique.",
+	"lambdynlights.pack.water_insensitive.title": "Éclairage dynamique insensible à l’eau",
 	"lambdynlights.tooltip.block_entities": "Active les lumières dynamiques provenant des entités de blocs.",
 	"lambdynlights.tooltip.creeper_lighting": "Détermine le mode d'éclairage dynamique des Creepers.\n• %s: désactive la lumière dynamique pour les Creepers.\n• %s: ajoute un niveau de lumière constant.\n• %s: ajoute un niveau de lumière dynamique.",
 	"lambdynlights.tooltip.entities": "Active les lumières dynamiques provenant des entités. Note: Toujours actifs pour les joueurs.",
@@ -59,6 +60,5 @@
 	"lambdynlights.tooltip.mode.2": "%s et %s vont avoir un mouvement légèrement saccadé mais minimisent les mises à jour de lumière.",
 	"lambdynlights.tooltip.mode.3": "%s donne un éclairage dynamique fluide.",
 	"lambdynlights.tooltip.self_light_source": "Active les lumières dynamiques provenant du personnage première-personne. Il est recommendé de désactiver cette option si des shaders qui ont leur propre lumières dynamiques sont utilisés.",
-	"lambdynlights.tooltip.tnt_lighting": "Détermine le mode d'éclairage dynamique de la TNT.\n• %s: désactive la lumière dynamique pour la TNT.\n• %s: ajoute un niveau de lumière constant.\n• %s: ajoute un niveau de lumière dynamique.",
-	"lambdynlights.tooltip.water_sensitive": "Active la vérification des sources de lumière sensibles à l'eau. C'est-à-dire que certains objets ne vont pas émettre de lumière lorsqu'ils sont dans l'eau."
+	"lambdynlights.tooltip.tnt_lighting": "Détermine le mode d'éclairage dynamique de la TNT.\n• %s: désactive la lumière dynamique pour la TNT.\n• %s: ajoute un niveau de lumière constant.\n• %s: ajoute un niveau de lumière dynamique."
 }

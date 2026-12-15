@@ -1,0 +1,9 @@
+{
+	"match": {
+		"items": "minecraft:lava_bucket"
+	},
+	"luminance": {
+		"type": "lambdynlights:block",
+		"state": "minecraft:lava"
+	}
+}

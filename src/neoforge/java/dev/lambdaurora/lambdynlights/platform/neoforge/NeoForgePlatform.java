@@ -14,6 +14,7 @@ import dev.lambdaurora.lambdynlights.resource.LightSourceLoader;
 import dev.yumi.commons.event.ListenableEvent;
 import dev.yumi.mc.core.api.YumiEvents;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.TagsUpdatedEvent;
@@ -22,22 +23,26 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
-/**
- * Provides the NeoForge-specific platform operations.
- *
- * @author LambdAurora
- * @version 4.10.3
- * @since 4.5.0
- */
+/// Provides the NeoForge-specific platform operations.
+///
+/// @author LambdAurora
+/// @version 5.0.0
+/// @since 4.5.0
 public final class NeoForgePlatform implements Platform {
 	public static final NeoForgePlatform INSTANCE = new NeoForgePlatform();
 	final List<PendingResourceReloader> reloaders = new ArrayList<>();
+	final List<PendingBuiltinPack> builtinPacks = new ArrayList<>();
 
 	private NeoForgePlatform() {}
 
 	@Override
 	public void registerReloader(LightSourceLoader<?> reloader) {
 		this.reloaders.add(new PendingResourceReloader(reloader.id(), reloader, reloader.dependencies()));
+	}
+
+	@Override
+	public void registerBuiltinPack(Identifier id, Component displayName) {
+		this.builtinPacks.add(new PendingBuiltinPack(id, displayName));
 	}
 
 	@Override

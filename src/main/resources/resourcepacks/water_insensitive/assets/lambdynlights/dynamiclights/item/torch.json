@@ -1,0 +1,13 @@
+{
+	"match": {
+		"items": [
+			"minecraft:torch",
+			"minecraft:redstone_torch",
+			"minecraft:soul_torch",
+			"minecraft:copper_torch"
+		]
+	},
+	"luminance": {
+		"type": "lambdynlights:block_self"
+	}
+}
