@@ -716,6 +716,19 @@
 - Fixed NeoForge crash ([#407](https://github.com/LambdAurora/LambDynamicLights/issues/407)).
 - Updated [Yumi Minecraft Libraries: Foundation].
 
+## 5.0.0
+
+- Changed how item and entity light sources are defined in resource packs:
+  - Both now use a shared system of identifier-based luminance providers.
+    The goal is to make the data-driven item light source system as flexible as the entity one.
+    Some luminance providers are common between the two, like `lambdynlights:value`, `lambdynlights:block`, etc.
+  - Use a context object for luminance providers for more API flexibility.
+  - Added `lambdynlights:set_water_state` luminance provider that alters whether the source is considered wet or underwater when querying the child luminance providers.
+  - Added the water/wet sensitive luminance providers to items.
+  - Added `lambdynlights:data_components_matchers` luminance provider which matches data components.
+- Removed `lambdynlights:magma_cube` entity luminance provider (replaced by `lambdynlights:cube_mob_squish`).
+- Fixed sea pickles emitting light when they shouldn't ([#405](https://github.com/LambdAurora/LambDynamicLights/issues/405)).
+
 [SpruceUI]: https://github.com/LambdAurora/SpruceUI "SpruceUI page"
 [pridelib]: https://github.com/Queerbric/pridelib "Pridelib page"
 [Yumi Commons]: https://github.com/YumiProject/yumi-commons "Yumi Commons page"

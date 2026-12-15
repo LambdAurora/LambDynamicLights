@@ -31,8 +31,13 @@ import java.util.Optional;
 /// @version 5.0.0
 /// @since 5.0.0
 public interface LuminanceProvider<T> {
+	/// {@return the type of this luminance provider}
 	MapCodec<? extends LuminanceProvider<T>> type();
 
+	/// Gets the luminance of a given source.
+	///
+	/// @param context the luminance context
+	/// @return the luminance of the given source
 	int getLuminance(Context<T> context);
 
 	/// Represents the luminance provider context.

@@ -3,7 +3,7 @@ minecraft = "26.4"
 fabric-loader = "0.20.1"
 fabric-api = "0.169.3+26.4"
 neoforge-loader = "12.0.0"
-neoforge-api = "26.3.0.119"
+neoforge-api = "26.4.0.33-beta"
 mappings-parchment = "2024.07.28"
 
 # Dependencies
