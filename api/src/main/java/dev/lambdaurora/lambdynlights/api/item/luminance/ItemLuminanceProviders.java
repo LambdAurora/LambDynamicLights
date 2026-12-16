@@ -7,7 +7,7 @@
  * see the LICENSE file.
  */
 
-package dev.lambdaurora.lambdynlights.api.item;
+package dev.lambdaurora.lambdynlights.api.item.luminance;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;

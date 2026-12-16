@@ -11,6 +11,7 @@ package dev.lambdaurora.lambdynlights.api.item;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.lambdaurora.lambdynlights.api.item.luminance.ItemLuminanceProviders;
 import dev.lambdaurora.lambdynlights.api.luminance.LuminanceProvider;
 import dev.lambdaurora.lambdynlights.api.luminance.ValueLuminanceProvider;
 import net.minecraft.advancements.predicates.ItemPredicate;
