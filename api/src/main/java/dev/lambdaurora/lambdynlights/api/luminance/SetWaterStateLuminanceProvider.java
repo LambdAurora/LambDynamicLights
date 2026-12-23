@@ -10,10 +10,13 @@
 package dev.lambdaurora.lambdynlights.api.luminance;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.Util;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.function.BiFunction;
 import java.util.stream.Stream;
 
 /// Provides the value of a given luminance provider with a water state override.
@@ -22,6 +25,18 @@ import java.util.stream.Stream;
 /// @version 5.0.0
 /// @since 5.0.0
 public interface SetWaterStateLuminanceProvider<T> extends LuminanceProvider<T> {
+	static <T, L extends SetWaterStateLuminanceProvider<T>> MapCodec<L> makeCodec(
+			Codec<LuminanceProvider<T>> luminanceProviderCodec,
+			BiFunction<LuminanceProvider<T>, State, L> factory
+	) {
+		return RecordCodecBuilder.mapCodec(
+				instance -> instance.group(
+						luminanceProviderCodec.fieldOf("value").forGetter(SetWaterStateLuminanceProvider::value),
+						State.CODEC.fieldOf("state").forGetter(SetWaterStateLuminanceProvider::state)
+				).apply(instance, factory)
+		);
+	}
+
 	/// {@return the luminance provider to use with the overridden water state}
 	LuminanceProvider<T> value();
 

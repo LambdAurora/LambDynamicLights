@@ -9,6 +9,9 @@
 
 package dev.lambdaurora.lambdynlights.api.luminance;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.advancements.predicates.DataComponentMatchers;
 
 /// Provides a luminance based on whether data components have matched a predicate.
@@ -17,6 +20,21 @@ import net.minecraft.advancements.predicates.DataComponentMatchers;
 /// @version 5.0.0
 /// @since 5.0.0
 public interface MatchingDataComponentLuminanceProvider<T> extends LuminanceProvider<T> {
+	static <T, L extends MatchingDataComponentLuminanceProvider<T>> MapCodec<L> makeCodec(
+			Codec<LuminanceProvider<T>> luminanceProviderCodec,
+			Factory<T, L> factory
+	) {
+		return RecordCodecBuilder.mapCodec(
+				instance -> instance.group(
+						DataComponentMatchers.CODEC.fieldOf("predicate").forGetter(MatchingDataComponentLuminanceProvider::predicate),
+						luminanceProviderCodec.optionalFieldOf("matched", new ValueLuminanceProvider<>(0))
+								.forGetter(MatchingDataComponentLuminanceProvider::matched),
+						luminanceProviderCodec.optionalFieldOf("not_matched", new ValueLuminanceProvider<>(0))
+								.forGetter(MatchingDataComponentLuminanceProvider::notMatched)
+				).apply(instance, factory::create)
+		);
+	}
+
 	/// {@return the data component matchers predicate}
 	DataComponentMatchers predicate();
 
@@ -31,5 +49,9 @@ public interface MatchingDataComponentLuminanceProvider<T> extends LuminanceProv
 		return this.predicate().test(context.dataComponentView())
 				? this.matched().getLuminance(context)
 				: this.notMatched().getLuminance(context);
+	}
+
+	interface Factory<T, L extends MatchingDataComponentLuminanceProvider<T>> {
+		L create(DataComponentMatchers predicate, LuminanceProvider<T> matched, LuminanceProvider<T> notMatched);
 	}
 }

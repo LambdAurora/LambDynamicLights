@@ -9,7 +9,12 @@
 
 package dev.lambdaurora.lambdynlights.api.luminance;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import org.jetbrains.annotations.Range;
+
+import java.util.function.BiFunction;
 
 /// Provides a conditional luminance value depending on whether the source is wet or dry.
 ///
@@ -17,6 +22,22 @@ import org.jetbrains.annotations.Range;
 /// @version 5.0.0
 /// @since 5.0.0
 public interface WetSensitiveLuminanceProvider<T> extends LuminanceProvider<T> {
+	static <T, L extends WetSensitiveLuminanceProvider<T>> MapCodec<L> makeCodec(
+			Codec<LuminanceProvider<T>> luminanceProviderCodec,
+			BiFunction<LuminanceProvider<T>, LuminanceProvider<T>, L> factory
+	) {
+		return RecordCodecBuilder.mapCodec(
+				instance -> instance.group(
+						luminanceProviderCodec
+								.optionalFieldOf("dry", new ValueLuminanceProvider<>(0))
+								.forGetter(WetSensitiveLuminanceProvider::dry),
+						luminanceProviderCodec
+								.optionalFieldOf("wet", new ValueLuminanceProvider<>(0))
+								.forGetter(WetSensitiveLuminanceProvider::wet)
+				).apply(instance, factory)
+		);
+	}
+
 	/// {@return the luminance value if the source is dry}
 	LuminanceProvider<T> dry();
 

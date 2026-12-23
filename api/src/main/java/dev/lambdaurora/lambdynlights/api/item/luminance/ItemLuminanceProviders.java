@@ -39,6 +39,7 @@ public final class ItemLuminanceProviders {
 
 	static {
 		register("values", ItemListLuminanceProvider.CODEC);
+		register("multiply", MultiplyItemLuminanceProvider.CODEC);
 		register("water_sensitive", WaterSensitiveItemLuminanceProvider.CODEC);
 		register("wet_sensitive", WetSensitiveItemLuminanceProvider.CODEC);
 		register("set_water_state", SetWaterStateItemLuminanceProvider.CODEC);

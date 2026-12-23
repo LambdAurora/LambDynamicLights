@@ -10,7 +10,6 @@
 package dev.lambdaurora.lambdynlights.api.entity.luminance;
 
 import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.lambdaurora.lambdynlights.api.luminance.LuminanceProvider;
 import dev.lambdaurora.lambdynlights.api.luminance.SetWaterStateLuminanceProvider;
 import net.minecraft.world.entity.Entity;
@@ -26,11 +25,8 @@ public record SetWaterStateEntityLuminanceProvider(
 		LuminanceProvider<Entity> value,
 		State state
 ) implements SetWaterStateLuminanceProvider<Entity> {
-	public static final MapCodec<SetWaterStateEntityLuminanceProvider> CODEC = RecordCodecBuilder.mapCodec(
-			instance -> instance.group(
-					EntityLuminanceProviders.CODEC.fieldOf("value").forGetter(SetWaterStateEntityLuminanceProvider::value),
-					State.CODEC.fieldOf("state").forGetter(SetWaterStateEntityLuminanceProvider::state)
-			).apply(instance, SetWaterStateEntityLuminanceProvider::new)
+	public static final MapCodec<SetWaterStateEntityLuminanceProvider> CODEC = SetWaterStateLuminanceProvider.makeCodec(
+			EntityLuminanceProviders.CODEC, SetWaterStateEntityLuminanceProvider::new
 	);
 
 	@Override

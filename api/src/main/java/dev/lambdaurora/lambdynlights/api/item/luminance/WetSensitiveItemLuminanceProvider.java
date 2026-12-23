@@ -10,9 +10,7 @@
 package dev.lambdaurora.lambdynlights.api.item.luminance;
 
 import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.lambdaurora.lambdynlights.api.luminance.LuminanceProvider;
-import dev.lambdaurora.lambdynlights.api.luminance.ValueLuminanceProvider;
 import dev.lambdaurora.lambdynlights.api.luminance.WetSensitiveLuminanceProvider;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.Contract;
@@ -31,15 +29,8 @@ public record WetSensitiveItemLuminanceProvider(
 		LuminanceProvider<ItemStack> dry,
 		LuminanceProvider<ItemStack> wet
 ) implements WetSensitiveLuminanceProvider<ItemStack> {
-	public static final MapCodec<WetSensitiveItemLuminanceProvider> CODEC = RecordCodecBuilder.mapCodec(
-			instance -> instance.group(
-					ItemLuminanceProviders.CODEC
-							.optionalFieldOf("dry", new ValueLuminanceProvider<>(0))
-							.forGetter(WetSensitiveItemLuminanceProvider::dry),
-					ItemLuminanceProviders.CODEC
-							.optionalFieldOf("wet", new ValueLuminanceProvider<>(0))
-							.forGetter(WetSensitiveItemLuminanceProvider::wet)
-			).apply(instance, WetSensitiveItemLuminanceProvider::new)
+	public static final MapCodec<WetSensitiveItemLuminanceProvider> CODEC = WetSensitiveLuminanceProvider.makeCodec(
+			ItemLuminanceProviders.CODEC, WetSensitiveItemLuminanceProvider::new
 	);
 
 	@Override

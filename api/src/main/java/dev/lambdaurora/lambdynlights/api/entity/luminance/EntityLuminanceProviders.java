@@ -39,6 +39,7 @@ public final class EntityLuminanceProviders {
 
 	static {
 		register("values", EntityListLuminanceProvider.CODEC);
+		register("multiply", MultiplyEntityLuminanceProvider.CODEC);
 		register("water_sensitive", WaterSensitiveEntityLuminance.CODEC);
 		register("wet_sensitive", WetSensitiveEntityLuminance.CODEC);
 		register("set_water_state", SetWaterStateEntityLuminanceProvider.CODEC);

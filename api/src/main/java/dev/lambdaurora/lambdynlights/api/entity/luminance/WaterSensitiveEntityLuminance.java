@@ -10,9 +10,7 @@
 package dev.lambdaurora.lambdynlights.api.entity.luminance;
 
 import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.lambdaurora.lambdynlights.api.luminance.LuminanceProvider;
-import dev.lambdaurora.lambdynlights.api.luminance.ValueLuminanceProvider;
 import dev.lambdaurora.lambdynlights.api.luminance.WaterSensitiveLuminanceProvider;
 import net.minecraft.world.entity.Entity;
 import org.jetbrains.annotations.Contract;
@@ -31,15 +29,8 @@ public record WaterSensitiveEntityLuminance(
 		LuminanceProvider<Entity> outOfWater,
 		LuminanceProvider<Entity> inWater
 ) implements WaterSensitiveLuminanceProvider<Entity> {
-	public static final MapCodec<WaterSensitiveEntityLuminance> CODEC = RecordCodecBuilder.mapCodec(
-			instance -> instance.group(
-					EntityLuminanceProviders.CODEC
-							.optionalFieldOf("out_of_water", new ValueLuminanceProvider<>(0))
-							.forGetter(WaterSensitiveEntityLuminance::outOfWater),
-					EntityLuminanceProviders.CODEC
-							.optionalFieldOf("in_water", new ValueLuminanceProvider<>(0))
-							.forGetter(WaterSensitiveEntityLuminance::inWater)
-			).apply(instance, WaterSensitiveEntityLuminance::new)
+	public static final MapCodec<WaterSensitiveEntityLuminance> CODEC = WaterSensitiveLuminanceProvider.makeCodec(
+			EntityLuminanceProviders.CODEC, WaterSensitiveEntityLuminance::new
 	);
 
 	@Override

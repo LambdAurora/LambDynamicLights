@@ -10,10 +10,8 @@
 package dev.lambdaurora.lambdynlights.api.entity.luminance;
 
 import com.mojang.serialization.MapCodec;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.lambdaurora.lambdynlights.api.luminance.LuminanceProvider;
 import dev.lambdaurora.lambdynlights.api.luminance.MatchingDataComponentLuminanceProvider;
-import dev.lambdaurora.lambdynlights.api.luminance.ValueLuminanceProvider;
 import net.minecraft.advancements.predicates.DataComponentMatchers;
 import net.minecraft.world.entity.Entity;
 
@@ -31,13 +29,7 @@ public record MatchingDataComponentEntityLuminanceProvider(
 		LuminanceProvider<Entity> notMatched
 ) implements MatchingDataComponentLuminanceProvider<Entity> {
 	public static final MapCodec<MatchingDataComponentEntityLuminanceProvider> CODEC
-			= RecordCodecBuilder.mapCodec(instance -> instance.group(
-			DataComponentMatchers.CODEC.fieldOf("predicate").forGetter(MatchingDataComponentEntityLuminanceProvider::predicate),
-			EntityLuminanceProviders.CODEC.optionalFieldOf("matched", new ValueLuminanceProvider<>(0))
-					.forGetter(MatchingDataComponentEntityLuminanceProvider::matched),
-			EntityLuminanceProviders.CODEC.optionalFieldOf("not_matched", new ValueLuminanceProvider<>(0))
-					.forGetter(MatchingDataComponentEntityLuminanceProvider::notMatched)
-	).apply(instance, MatchingDataComponentEntityLuminanceProvider::new));
+			= MatchingDataComponentLuminanceProvider.makeCodec(EntityLuminanceProviders.CODEC, MatchingDataComponentEntityLuminanceProvider::new);
 
 	@Override
 	public MapCodec<MatchingDataComponentEntityLuminanceProvider> type() {

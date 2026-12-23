@@ -723,6 +723,7 @@
     The goal is to make the data-driven item light source system as flexible as the entity one.
     Some luminance providers are common between the two, like `lambdynlights:value`, `lambdynlights:block`, etc.
   - Use a context object for luminance providers for more API flexibility.
+  - Added `lambdynlights:multiply` luminance provider.
   - Added `lambdynlights:set_water_state` luminance provider that alters whether the source is considered wet or underwater when querying the child luminance providers.
   - Added the water/wet sensitive luminance providers to items.
   - Added `lambdynlights:data_components_matchers` luminance provider which matches data components.
