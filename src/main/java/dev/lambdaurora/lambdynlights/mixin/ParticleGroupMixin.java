@@ -12,6 +12,7 @@ package dev.lambdaurora.lambdynlights.mixin;
 import dev.lambdaurora.lambdynlights.engine.source.ParticleLightSourceBehavior;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
+import net.minecraft.client.particle.NoRenderParticleGroup;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleGroup;
 import org.spongepowered.asm.mixin.Mixin;
@@ -27,6 +28,8 @@ public class ParticleGroupMixin {
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/particle/Particle;tick()V", shift = At.Shift.AFTER)
 	)
 	private void lambdynlights$onTick(Particle particle, CallbackInfo ci) {
+		if (((Object) this) instanceof NoRenderParticleGroup) return; // We do not ever look at the no render particles.
+
 		ParticleLightSourceBehavior.tickParticle(particle);
 	}
 }

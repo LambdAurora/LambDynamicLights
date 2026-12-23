@@ -727,6 +727,7 @@
   - Added the water/wet sensitive luminance providers to items.
   - Added `lambdynlights:data_components_matchers` luminance provider which matches data components.
 - Removed `lambdynlights:magma_cube` entity luminance provider (replaced by `lambdynlights:cube_mob_squish`).
+- Removed dynamic light ticking for no-render particles.
 - Replaced the water sensitive check option.
   - This option introduced too many complexities in the handling of water in combination with the API.
   - Instead, a built-in resource pack is now available to turn off the water sensitivity of certain dynamically lit items.
