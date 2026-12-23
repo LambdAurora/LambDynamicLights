@@ -7,11 +7,9 @@
  * see the LICENSE file.
  */
 
-/**
- * <h2>The API of LambDynamicLights<h2>
- *
- * @see <a href="https://lambdaurora.dev/projects/lambdynamiclights/docs/v4/">LambDynamicLights v4 documentation</a>
- */
+/// ## The API of LambDynamicLights
+///
+/// @see [LambDynamicLights v5 documentation](https://lambdaurora.dev/projects/lambdynamiclights/docs/v5/)
 @NullMarked
 package dev.lambdaurora.lambdynlights.api;
 
